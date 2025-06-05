@@ -45,9 +45,13 @@ function AuthCombo() {
     }
   }
   return (
-    <div className='h-screen  bg-slate-300 grid place-content-center'>
-      <div className=' flex lg:w-[800px] max-w-[800px] h-[450px]  bg-white rounded-2xl overflow-hidden  shadow-2xl'>
-        <motion.div className='bg-blue-500 hidden md:grid lg:grid place-content-center z-40 flex-1'
+    <div className='h-screen bg-slate-300 grid place-content-center '>
+      <div className='flex lg:w-[800px] max-w-[800px] lg:h-[450px]  min-h-[450px] bg-white rounded-2xl overflow-hidden shadow-2xl'>
+        <motion.div
+          className='hidden md:grid lg:grid place-content-center z-40 flex-1'
+          style={{
+            backgroundImage: 'linear-gradient(135deg, #3b82f6 0%, #6366f1 100%)' // blue-500 to primary (indigo-500)
+          }}
           variants={variants1}
           initial='initial'
           animate={controls1}
@@ -58,24 +62,22 @@ function AuthCombo() {
               initial={{ x: -800 }}
               animate={{ x: [-800, 0] }}
               transition={{ duration: 1 }}
-
             >
               <SignupButtonContainer hanldeClick={hanldeClickBig} />
             </motion.div>
-
           ) : (
             <motion.div
               initial={{ x: 800 }}
               animate={{ x: [800, 0] }}
               transition={{ duration: 1 }}
-
             >
               <LoginButtonContainer hanldeClick={hanldeClickBig} />
             </motion.div>
           )}
         </motion.div>
 
-        <motion.div className='  z-0 flex-1'
+        <motion.div
+          className='z-0 flex-1'
           variants={variants2}
           initial='initial'
           animate={controls2}
@@ -84,33 +86,29 @@ function AuthCombo() {
           <AnimatePresence mode='wait'>
             {
               (!flip) ? (
-                <motion.div className=' h-full'
+                <motion.div
+                  className='h-full'
                   key={'register'}
                   exit={{ x: 50, opacity: 0 }}
                   transition={{ duration: 0.4 }}
-
                 >
-                  <SignUpForm hanldeClickSm={hanldeClickSm} ></SignUpForm>
+                  <SignUpForm hanldeClickSm={hanldeClickSm} />
                 </motion.div>
-
               ) : (
-                <motion.div className=' h-full'
+                <motion.div
+                  className='h-full'
                   key={'login'}
                   exit={{ x: -50, opacity: 0 }}
                   transition={{ duration: 0.4 }}
-
                 >
-                  <LoginForm hanldeClickSm={hanldeClickSm}></LoginForm>
+                  <LoginForm hanldeClickSm={hanldeClickSm} />
                 </motion.div>
               )
             }
-
           </AnimatePresence>
-
         </motion.div>
-
       </div>
-    </div >
+    </div>
   )
 }
 

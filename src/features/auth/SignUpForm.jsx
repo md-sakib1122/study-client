@@ -1,36 +1,118 @@
-import React from 'react'
+import React, { useContext, useState } from 'react'
 import { IoLogoGoogleplus } from "react-icons/io";
 import { FaFacebookF } from "react-icons/fa";
 import { FaGithub } from "react-icons/fa";
 import { FaLinkedinIn } from "react-icons/fa";
+import { toast } from 'react-toastify';
+import AuthContext from './AuthContext';
+import { useNavigate } from 'react-router';
+function SignUpForm({ hanldeClickSm }) {
+    const [form, setForm] = useState({
+        name: '',
+        email: '',
+        photo: '',
+        password: ''
+    });
+    const {updateProfiles, signUp} =useContext(AuthContext);
+    const navigate = useNavigate()
+    const handleChange = (e) => {
+        setForm({ ...form, [e.target.name]: e.target.value });
+    };
 
-function SignUpForm({hanldeClickSm}) {
-    return (
-        <div className=' p-7  flex flex-col justify-center h-full'>
-            <h1 className=' text-center mb-4 text-3xl font-bold text-gray-800'>Create Account</h1>
-            <div className=' flex justify-center gap-2 mb-4'>
-                <button className=' p-2 text-slate-800 border border-slate-300 w-fit rounded-md'><IoLogoGoogleplus></IoLogoGoogleplus></button>
-                <div className=' p-2 text-slate-800 border border-slate-300 w-fit rounded-md'><FaFacebookF></FaFacebookF></div>
-                <div className=' p-2 text-slate-800 border border-slate-300 w-fit rounded-md'><FaGithub></FaGithub></div>
-                <div className=' p-2 text-slate-800 border border-slate-300 w-fit rounded-md'><FaLinkedinIn></FaLinkedinIn></div>
-            </div>
-            <p className=' text-center mb-4'>Thank you for your Attension !</p>
-            <div className=' flex flex-col gap-3 mb-4'>
+    const validatePassword = (password) => {
+        const hasUpper = /[A-Z]/.test(password);
+        const hasLower = /[a-z]/.test(password);
+        const hasLength = password.length >= 6;
+        if (!hasUpper) {
+            toast.error("Password must have at least one uppercase letter.");
+            return false;
+        }
+        if (!hasLower) {
+            toast.error("Password must have at least one lowercase letter.");
+            return false;
+        }
+        if (!hasLength) {
+            toast.error("Password must be at least 6 characters long.");
+            return false;
+        }
+        return true;
+    };
 
-                <input className=' bg-gray-200 p-2 outline-none rounded-md' placeholder='Name' type="text" />
-                <input className=' bg-gray-200 p-2 outline-none rounded-md' placeholder='Email' type="text" />
-                <input className=' bg-gray-200 p-2 outline-none rounded-md' placeholder='Password' type="text" />
-            </div>
-            <div className=' flex justify-center'>
-                <button className=' py-2 px-9 bg-blue-500 text-white rounded-md cursor-pointer'> Sign UP</button>
-            </div>
+         const handleSubmit = async (e) => {
+            e.preventDefault();
+            if (!validatePassword(form.password)) return;
+    
+            try {
+                const userCredential = await signUp(form.email, form.password);
+                // future set user in mongodb
+                await updateProfiles( form.name, form.photo);
+                toast.success('Account created successfully!');
+                navigate('/'); 
 
-            <div className=' block lg:hidden'>
-                <p>Already Have An Account? </p>
-                <button onClick={hanldeClickSm}>SignUp</button>
+                setForm({ name: '', email: '', photo: '', password: '' });
+            } catch (error) {
+                const errorMessage = error.message;
+                toast.error(errorMessage);
+                console.log(error)
+            }
+         };
+    
+        return (
+            <div className='p-7 flex flex-col justify-center h-full'>
+                <h1 className='text-center mb-4 text-3xl font-bold text-gray-800'>Create Account</h1>
+                <div className='flex justify-center gap-2 mb-4'>
+                    <button className='p-2 text-slate-800 border border-slate-300 w-fit rounded-md'><IoLogoGoogleplus /></button>
+                    <div className='p-2 text-slate-800 border border-slate-300 w-fit rounded-md'><FaFacebookF /></div>
+                    <div className='p-2 text-slate-800 border border-slate-300 w-fit rounded-md'><FaGithub /></div>
+                    <div className='p-2 text-slate-800 border border-slate-300 w-fit rounded-md'><FaLinkedinIn /></div>
+                </div>
+                <p className='text-center mb-4'>Thank you for your Attension !</p>
+                <form className='flex flex-col gap-3 mb-4' onSubmit={handleSubmit}>
+                    <input
+                        className='bg-gray-200 p-2 outline-none rounded-md'
+                        placeholder='Name'
+                        type="text"
+                        name="name"
+                        value={form.name}
+                        onChange={handleChange}
+                        required
+                    />
+                    <input
+                        className='bg-gray-200 p-2 outline-none rounded-md'
+                        placeholder='Email'
+                        type="email"
+                        name="email"
+                        value={form.email}
+                        onChange={handleChange}
+                        required
+                    />
+                    <input
+                        className='bg-gray-200 p-2 outline-none rounded-md'
+                        placeholder='Photo Url'
+                        type="text"
+                        name="photo"
+                        value={form.photo}
+                        onChange={handleChange}
+                    />
+                    <input
+                        className='bg-gray-200 p-2 outline-none rounded-md'
+                        placeholder='Password'
+                        type="password"
+                        name="password"
+                        value={form.password}
+                        onChange={handleChange}
+                        required
+                    />
+                    <div className='flex justify-center'>
+                        <button type="submit" className='py-2 px-9 bg-blue-500 text-white rounded-md cursor-pointer'>Sign UP</button>
+                    </div>
+                </form>
+                <div className='block md:hidden'>
+                    <p>Already Have An Account? </p>
+                    <button onClick={hanldeClickSm}>SignUp</button>
+                </div>
             </div>
-        </div>
-    )
-}
-
-export default SignUpForm
+        );
+    }
+    
+    export default SignUpForm
