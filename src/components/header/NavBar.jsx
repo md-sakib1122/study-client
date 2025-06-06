@@ -54,8 +54,8 @@ function NavBar() {
     return (
         <motion.div className="bg-white shadow-2xl  top-0 z-50"
             variants={{
-                hidden: { opacity: 0, y: -20, height: "0%", zIndex: '-30', position: 'absolute' },
-                visible: { opacity: 1, y: 0, height: "100%", position: 'sticky', },
+                hidden: { opacity: 0, y: -20,   zIndex: '-30', position: 'absolute' },
+                visible: { opacity: 1, y: 0, position: 'sticky', },
 
             }}
             transition={{

@@ -45,7 +45,7 @@ function ProfileModal({ user, setModalOpen }) {
                 </motion.button>
             </div>
             <div className='flex text-[0.9rem] mt-6 gap-[0.1rem]'>
-                <Link to={'/create-assignment"'}
+                <Link onClick={() => setModalOpen(false)} to={'/create-assignment'}
 
                     className='transition-all cursor-pointer duration-300 flex-1 hover:bg-[var(--primary-color)] hover:text-white bg-white md:py-4 py-2 px-2 text-[0.8rem] rounded-l-full border border-gray-200 font-medium'
                 >
