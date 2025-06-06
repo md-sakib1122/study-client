@@ -2,6 +2,8 @@ import React, { useState, useRef, useEffect, useContext } from 'react';
 import { NavLink } from 'react-router';
 import AuthContext from '../../features/auth/AuthContext';
 import { toast } from 'react-toastify';
+import ProfileModal from './profileModal';
+import ProfileTip from './ProfileTip';
 import { motion, useScroll, useMotionValueEvent, animate, easeInOut, AnimatePresence } from 'framer-motion'
 function NavBar() {
     const [menuOpen, setMenuOpen] = useState(false);
@@ -9,6 +11,7 @@ function NavBar() {
     const searchRef = useRef(null);
     const { currentUser, setCurrentUser, logOut } = useContext(AuthContext);
     const [hidden, setHidden] = useState(false);
+    const [modalOpen, setModalOpen] = useState(false);
     const { scrollY } = useScroll()
     // Close search bar when clicking outside
     console.log(currentUser)
@@ -186,7 +189,7 @@ function NavBar() {
                                 />
                             </svg>
                         </button>
-                        {/* Sign In Button */}
+                        {/* SignIn,logout, profile Button mobile */}
                         {
                             currentUser ? (<><button
                                 onClick={hanleLogout}
@@ -195,8 +198,10 @@ function NavBar() {
                                 Sign Out
                             </button>
 
-                                <div className=' h-9 ml-1 w-9 rounded-full overflow-hidden'>
-                                    <img className=' h-full w-full object-cover' src={currentUser.photoURL} alt="" />
+                                <div onClick={() => setModalOpen(true)} className=' group relative h-9 ml-1 w-9 rounded-full '>
+                                    <img className='group-hover:opacity-100 h-full rounded-full w-full object-cover' src={currentUser.photoURL} alt="" />
+                                    {!modalOpen && <ProfileTip  currentUser={currentUser} />}
+                                    <AnimatePresence>{modalOpen && <ProfileModal user={currentUser} setModalOpen={setModalOpen}></ProfileModal>}</AnimatePresence>
                                 </div>
                             </>
                             ) : (<NavLink
@@ -253,8 +258,10 @@ function NavBar() {
                         >
                             Sign Out
                         </button>
-                            <div className=' h-9 ml-4 cursor-pointer w-9 rounded-full overflow-hidden'>
-                                <img className=' h-full w-full object-cover' src={currentUser.photoURL} alt="" />
+                            <div onClick={() => setModalOpen(true)} className=' group h-9 ml-4 cursor-pointer w-9 rounded-full '>
+                                <img className=' h-full w-full rounded-full object-cover' src={currentUser.photoURL} alt="" />
+                                 {!modalOpen && <ProfileTip  currentUser={currentUser} />}
+                                <AnimatePresence>{modalOpen && <ProfileModal user={currentUser} setModalOpen={setModalOpen} ></ProfileModal>}</AnimatePresence>
                             </div>
                         </>
                         ) : (<NavLink
@@ -273,10 +280,10 @@ function NavBar() {
                     !searchOpen && menuOpen && (
 
                         <motion.div className="lg:hidden absolute w-full origin-top overflow-hidden bg-white shadow-lg px-4 py-2"
-                            initial={{ opacity: 0}}
+                            initial={{ opacity: 0 }}
                             animate={{ opacity: 1, }}
-                            transition={{ duration: 0.5 , ease: 'easeInOut' }}
-                            exit={{ opacity: 0}}
+                            transition={{ duration: 0.5, ease: 'easeInOut' }}
+                            exit={{ opacity: 0 }}
                         >
                             <NavLink
                                 to="/"
