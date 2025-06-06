@@ -11,7 +11,7 @@ const router = createBrowserRouter([
     element: <MainLayout></MainLayout>,
     children:[
         {
-          path: "/login",
+          path: "/auth",
           element: <AuthCombo></AuthCombo>
         },
         {

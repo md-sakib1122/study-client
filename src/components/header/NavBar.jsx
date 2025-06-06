@@ -2,20 +2,23 @@ import React, { useState, useRef, useEffect, useContext } from 'react';
 import { NavLink } from 'react-router';
 import AuthContext from '../../features/auth/AuthContext';
 import { toast } from 'react-toastify';
+import { motion, useScroll, useMotionValueEvent, animate, easeInOut, AnimatePresence } from 'framer-motion'
 function NavBar() {
     const [menuOpen, setMenuOpen] = useState(false);
     const [searchOpen, setSearchOpen] = useState(false);
     const searchRef = useRef(null);
     const { currentUser, setCurrentUser, logOut } = useContext(AuthContext);
+    const [hidden, setHidden] = useState(false);
+    const { scrollY } = useScroll()
     // Close search bar when clicking outside
-
+    console.log(currentUser)
     async function hanleLogout() {
         try {
             await logOut();
             setSearchOpen(false);
             setMenuOpen(false);
             toast.success("Logout successful");
-            setCurrentUser(null); 
+            setCurrentUser(null);
         }
         catch (error) {
             console.error("Logout failed:", error);
@@ -33,12 +36,36 @@ function NavBar() {
         return () => document.removeEventListener('mousedown', handleClickOutside);
     }, [searchOpen]);
 
+    useMotionValueEvent(scrollY, "change", (latest) => {
+        const prv = scrollY.getPrevious();
+        if (latest > prv) {
+            setHidden(true);
+        }
+        else {
+            setHidden(false);
+        }
+    })
+
+
+
     return (
-        <div className="bg-white shadow-2xl sticky top-0 z-50">
+        <motion.div className="bg-white shadow-2xl  top-0 z-50"
+            variants={{
+                hidden: { opacity: 0, y: -20, height: "0%", zIndex: '-30', position: 'absolute' },
+                visible: { opacity: 1, y: 0, height: "100%", position: 'sticky', },
+
+            }}
+            transition={{
+                duration: 0.35,
+                ease: easeInOut
+            }}
+            animate={hidden ? "hidden" : "visible"}
+
+        >
             <div className="max-w-11/12 mx-auto flex justify-between h-16 items-center relative">
                 {/* Hamburger Icon (Left) */}
                 {!searchOpen && (
-                    <div className="md:hidden flex justify-center">
+                    <div className="lg:hidden flex justify-center">
                         <button
                             onClick={() => setMenuOpen(!menuOpen)}
                             className="focus:outline-none"
@@ -65,7 +92,7 @@ function NavBar() {
                 )}
 
                 {/* Desktop Menu (Center) */}
-                <div className="hidden md:flex items-center gap-8 h-full text-slate-700 flex-1 ">
+                <div className="hidden  lg:flex items-center gap-4 h-full text-slate-700 flex-1 ">
                     <NavLink
                         to="/"
                         className={({ isActive }) =>
@@ -109,8 +136,8 @@ function NavBar() {
                 </div>
 
                 {/* Search Bar (Desktop Center/Right) */}
-                <div className="hidden  md:flex flex-1 justify-center">
-                    <form className="w-full  max-w-xs">
+                <div className="hidden  mr-9 lg:flex  justify-center">
+                    <form className="w-xs">
                         <div className="relative">
                             <input
                                 type="text"
@@ -138,7 +165,7 @@ function NavBar() {
 
                 {/* Mobile Search Icon & Sign In */}
                 {!searchOpen && (
-                    <div className="md:hidden flex items-center gap-2">
+                    <div className="lg:hidden flex items-center gap-2">
                         {/* Search Icon */}
                         <button
                             className="p-2"
@@ -161,13 +188,19 @@ function NavBar() {
                         </button>
                         {/* Sign In Button */}
                         {
-                            currentUser ? (<button
+                            currentUser ? (<><button
                                 onClick={hanleLogout}
-                                className="bg-[var(--primary-color)] text-white cursor-pointer px-3 py-1 "
+                                className="bg-[var(--primary-color)]  text-white cursor-pointer px-3 py-1 "
                             >
                                 Sign Out
-                            </button>) : (<NavLink
-                                to="/login"
+                            </button>
+
+                                <div className=' h-9 ml-1 w-9 rounded-full overflow-hidden'>
+                                    <img className=' h-full w-full object-cover' src={currentUser.photoURL} alt="" />
+                                </div>
+                            </>
+                            ) : (<NavLink
+                                to="/auth"
                                 className="bg-[var(--primary-color)] text-white cursor-pointer px-3 py-1 "
                             >
                                 Sign In
@@ -183,7 +216,7 @@ function NavBar() {
                         ref={searchRef}
                         className="absolute left-0 top-0 w-full h-full flex items-center bg-white z-50 px-4"
                     >
-                        <form className="w-full">
+                        <form className="w-full ">
                             <div className="relative">
                                 <input
                                     autoFocus
@@ -212,15 +245,20 @@ function NavBar() {
                 )}
 
                 {/* Register Button (Right, Desktop) */}
-                <div className="hidden md:flex items-center h-full">
+                <div className="hidden lg:flex items-center h-full">
                     {
-                        currentUser ? (<button
+                        currentUser ? (<><button
                             onClick={hanleLogout}
-                            className="bg-[var(--primary-color)] text-white px-3 py-1 cursor-pointer "
+                            className="bg-[var(--primary-color)] text-white cursor-pointer px-3 py-1 "
                         >
                             Sign Out
-                        </button>) : (<NavLink
-                            to="/login"
+                        </button>
+                            <div className=' h-9 ml-4 cursor-pointer w-9 rounded-full overflow-hidden'>
+                                <img className=' h-full w-full object-cover' src={currentUser.photoURL} alt="" />
+                            </div>
+                        </>
+                        ) : (<NavLink
+                            to="/auth"
                             className="bg-[var(--primary-color)] text-white cursor-pointer px-3 py-1 "
                         >
                             Sign In
@@ -230,60 +268,69 @@ function NavBar() {
             </div>
 
             {/* Mobile Menu */}
-            {
-                !searchOpen && menuOpen && (
-                    <div className="md:hidden bg-white shadow-lg px-4 py-2">
-                        <NavLink
-                            to="/"
-                            className={({ isActive }) =>
-                                isActive
-                                    ? 'bg-[var(--primary-color)] text-white px-3 py-1 '
-                                    : 'px-3 py-1'
-                            }
-                            onClick={() => setMenuOpen(false)}
+            <AnimatePresence>
+                {
+                    !searchOpen && menuOpen && (
+
+                        <motion.div className="lg:hidden absolute w-full origin-top overflow-hidden bg-white shadow-lg px-4 py-2"
+                            initial={{ opacity: 0}}
+                            animate={{ opacity: 1, }}
+                            transition={{ duration: 0.5 , ease: 'easeInOut' }}
+                            exit={{ opacity: 0}}
                         >
-                            Home
-                        </NavLink>
-                        <NavLink
-                            to="/assignments"
-                            className={({ isActive }) =>
-                                (isActive
-                                    ? 'bg-[var(--primary-color)] text-white '
-                                    : 'text-slate-700 ') +
-                                'block px-3 py-2 rounded'
-                            }
-                            onClick={() => setMenuOpen(false)}
-                        >
-                            Assignments
-                        </NavLink>
-                        <NavLink
-                            to="/pending-assignments"
-                            className={({ isActive }) =>
-                                (isActive
-                                    ? 'bg-[var(--primary-color)] text-white '
-                                    : 'text-slate-700 ') +
-                                'block px-3 py-2 rounded'
-                            }
-                            onClick={() => setMenuOpen(false)}
-                        >
-                            Pending Assignments
-                        </NavLink>
-                        <NavLink
-                            to="/about"
-                            className={({ isActive }) =>
-                                (isActive
-                                    ? 'bg-[var(--primary-color)] text-white '
-                                    : 'text-slate-700 ') +
-                                'block px-3 py-2 rounded'
-                            }
-                            onClick={() => setMenuOpen(false)}
-                        >
-                            About
-                        </NavLink>
-                    </div>
-                )
-            }
-        </div >
+                            <NavLink
+                                to="/"
+                                className={({ isActive }) =>
+                                    isActive
+                                        ? 'bg-[var(--primary-color)] text-white px-3 py-1 '
+                                        : 'px-3 py-1'
+                                }
+                                onClick={() => setMenuOpen(false)}
+                            >
+                                Home
+                            </NavLink>
+                            <NavLink
+                                to="/assignments"
+                                className={({ isActive }) =>
+                                    (isActive
+                                        ? 'bg-[var(--primary-color)] text-white '
+                                        : 'text-slate-700 ') +
+                                    'block px-3 py-2 rounded'
+                                }
+                                onClick={() => setMenuOpen(false)}
+                            >
+                                Assignments
+                            </NavLink>
+                            <NavLink
+                                to="/pending-assignments"
+                                className={({ isActive }) =>
+                                    (isActive
+                                        ? 'bg-[var(--primary-color)] text-white '
+                                        : 'text-slate-700 ') +
+                                    'block px-3 py-2 rounded'
+                                }
+                                onClick={() => setMenuOpen(false)}
+                            >
+                                Pending Assignments
+                            </NavLink>
+                            <NavLink
+                                to="/about"
+                                className={({ isActive }) =>
+                                    (isActive
+                                        ? 'bg-[var(--primary-color)] text-white '
+                                        : 'text-slate-700 ') +
+                                    'block px-3 py-2 rounded'
+                                }
+                                onClick={() => setMenuOpen(false)}
+                            >
+                                About
+                            </NavLink>
+                        </motion.div>
+
+                    )
+                }
+            </AnimatePresence>
+        </motion.div >
     );
 }
 
