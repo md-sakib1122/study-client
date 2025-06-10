@@ -2,6 +2,7 @@ import { FaCalendarAlt } from 'react-icons/fa';
 import { BsClock } from 'react-icons/bs';
 import { AiFillWarning } from 'react-icons/ai';
 import { MdPlayArrow } from 'react-icons/md';
+import { Link } from 'react-router';
 
 function AssignmentCard({ assignment }) {
 
@@ -24,7 +25,7 @@ function AssignmentCard({ assignment }) {
       {/* Red side bar */}
       <div className="w-1 bg-red-500 h-full absolute left-0 top-0"></div>
       <div className=' ml-2 h-full'>
-        <img  className='lg:w-45 lg:h-36 w-full  object-cover' src={assignment.thumbnail} alt="" />
+        <img  className='lg:w-45 lg:h-36 w-full object-cover' src={assignment.thumbnail} alt="" />
       </div>
       {/* Card Content */}
       <div className="p-2 w-full flex flex-col justify-between space-y-1.5">
@@ -47,10 +48,10 @@ function AssignmentCard({ assignment }) {
         <div className="flex items-center  gap-2 ">
 
 
-          <button className="flex items-center gap-1 bg-green-500 hover:bg-green-600 text-white  text-[0.7rem] px-4 py-1.5 rounded-md transition">
+          <Link to={`/update-assignment/${assignment._id}`} className="flex items-center gap-1 bg-green-500 hover:bg-green-600 text-white  text-[0.7rem] px-4 py-1.5 rounded-md transition">
             <MdPlayArrow className="text-lg" />
             Update
-          </button>
+          </Link>
 
           <button className="flex items-center gap-1 bg-[var(--primary-color)] hover:bg-red-600  text-white text-[0.7rem] px-4 py-1.5 rounded-md transition">
             <MdPlayArrow className="text-lg" />
