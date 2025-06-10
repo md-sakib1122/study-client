@@ -4,7 +4,7 @@ import { AiFillWarning } from 'react-icons/ai';
 import { MdPlayArrow } from 'react-icons/md';
 import { Link } from 'react-router';
 
-function AssignmentCard({ assignment }) {
+function AssignmentCard({ assignment ,handleDelete}) {
 
   function getDaysLeft(targetDateString) {
     const targetDate = new Date(targetDateString);
@@ -19,6 +19,8 @@ function AssignmentCard({ assignment }) {
 
     return diffDays < 0 ? "Date Over" : `${diffDays} day(s) left`;
   }
+
+
 
   return (
     <div className="bg-white shadow-xl box-border overflow-hidden  relative flex lg:flex-row flex-col items-center">
@@ -53,7 +55,9 @@ function AssignmentCard({ assignment }) {
             Update
           </Link>
 
-          <button className="flex items-center gap-1 bg-[var(--primary-color)] hover:bg-red-600  text-white text-[0.7rem] px-4 py-1.5 rounded-md transition">
+          <button className="flex items-center gap-1 bg-[var(--primary-color)] hover:bg-red-600  text-white text-[0.7rem] px-4 py-1.5 rounded-md transition"
+          
+          onClick={() => handleDelete(assignment._id)}>
             <MdPlayArrow className="text-lg" />
             Delete
           </button>
