@@ -6,6 +6,7 @@ import MainLayout from "../layout/MainLayout";
 import AuthCombo from "../features/auth/AuthCombo";
 import Home from "../features/home/Home";
 import CreateAssignment from "../features/assignments/CreateAssignment";
+import AssignmentCardContainer from "../features/assignments/AssignmentCardContainer";
 const router = createBrowserRouter([
   {
     path: "/",
@@ -22,6 +23,10 @@ const router = createBrowserRouter([
         {
           path: "/create-assignment",
           element: <CreateAssignment></CreateAssignment>
+        },
+        {
+          path: "/assignments",
+          element: <AssignmentCardContainer></AssignmentCardContainer>
         }
     ]
   },
