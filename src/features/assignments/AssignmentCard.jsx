@@ -31,7 +31,7 @@ function AssignmentCard({ assignment ,handleDelete}) {
       </div>
       {/* Card Content */}
       <div className="p-2 w-full flex flex-col justify-between space-y-1.5">
-        <h2 className="text-lg font-semibold text-gray-800">
+        <h2 className="text-lg font-semibold text-gray-800 line-clamp-1">
           {assignment.title}
         </h2>
         <p className="text-sm text-gray-500 ">Difficulty: <span>{assignment.difficulty}</span></p>
@@ -61,10 +61,10 @@ function AssignmentCard({ assignment ,handleDelete}) {
             <MdPlayArrow className="text-lg" />
             Delete
           </button>
-          <button className="flex items-center gap-1 bg-[#202C45] hover:bg-gray-800 origin-top text-white lg:text-[0.7rem] text-[0.6rem] px-4 py-1.5 rounded-md transition">
+          <Link to={`/assignment-details/${assignment._id}`} className="flex items-center gap-1 bg-[#202C45] hover:bg-gray-800 origin-top text-white lg:text-[0.7rem] text-[0.6rem] px-4 py-1.5 rounded-md transition">
             <MdPlayArrow className="text-lg  line-clamp-1" />
             View assignment
-          </button>
+          </Link>
         </div>
       </div>
     </div>
