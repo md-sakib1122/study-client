@@ -24,22 +24,7 @@ export default function AssignmentDetails() {
         fetchAssignment();
     }, [])
 
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        const form = e.target;
-        const link = form.link.value;
-        const note = form.note.value;
-        const submission = {
-            assignmentId: assignment._id,
-            email: "user@example.com", // Replace with auth email
-            link,
-            note,
-            status: "pending",
-        };
-        console.log("Submitted:", submission);
-        setOpen(false);
-        form.reset();
-    };
+
 
     return (
         <div className="max-w-11/12 mx-auto my-16">
@@ -78,7 +63,7 @@ export default function AssignmentDetails() {
             </div>
 
             {/* Modal */}
-            {open && <TakeAssignmentModal setOpen={setOpen}></TakeAssignmentModal>}
+            {open && <TakeAssignmentModal setOpen={setOpen} assignment={assignment}></TakeAssignmentModal>}
         </div>
     );
 }

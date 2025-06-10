@@ -1,9 +1,44 @@
 import React from 'react'
+import useAuth from '../../hooks/useAuth';
+import axios from 'axios';
+function TakeAssignmentModal({ setOpen, assignment }) {
+    const { currentUser,
+    } = useAuth();
 
-function TakeAssignmentModal({setOpen}) {
+  
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        const form = e.target;
+        const link = form.link.value;
+        const note = form.note.value;
+        const submission = {
+            assignmentId: assignment._id,
+            examineId: currentUser.uid,
+            link,
+            note,
+            status: "pending",
+            examineName: currentUser.displayName,
+            date: new Date()
+        };
+
+        //post to the server
+
+        try {
+            await axios.post('http://localhost:3000/submissions', submission);
+            console.log("Submitted:", submission);
+            setOpen(false);
+            form.reset();
+        } catch (error) {
+            console.error('Submission failed:', error);
+        }
+    };
+
+
+
     return (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center">
-            <div className="bg-white w-full max-w-md rounded-xl p-6 shadow-lg relative">
+            <div className="bg-white w-full mx-4 max-w-md rounded-xl p-6 shadow-lg relative">
                 <h2 className="text-xl font-semibold text-gray-800 mb-1">Submit Assignment</h2>
                 <p className="text-sm text-gray-500 mb-4">Provide your Google Docs link and a note.</p>
                 <form onSubmit={handleSubmit} className="space-y-4">
@@ -31,7 +66,7 @@ function TakeAssignmentModal({setOpen}) {
                         </button>
                         <button
                             type="submit"
-                            className="bg-[#F7F7F7] text-white px-4 py-2 rounded-xs hover:bg-green-700 transition"
+                            className="bg-[var(--primary-color)] text-white px-4 py-2 rounded-xs hover:bg-green-700 transition"
                         >
                             Submit
                         </button>

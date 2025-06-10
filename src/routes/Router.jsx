@@ -9,6 +9,7 @@ import CreateAssignment from "../features/assignments/CreateAssignment";
 import AssignmentCardContainer from "../features/assignments/AssignmentCardContainer";
 import UpdateAssignment from "../features/assignments/UpdateAssignments";
 import AssignmentDetails from "../features/assignments/AssignmentDetails";
+import PendingAssignmentContainer from "../features/assignments/PendingAssignmentContainer";
 const router = createBrowserRouter([
   {
     path: "/",
@@ -37,6 +38,10 @@ const router = createBrowserRouter([
         {
           path: "/assignment-details/:id",
           element: <AssignmentDetails></AssignmentDetails>
+        },
+        {
+          path:'/pending-assignments',
+          element:<PendingAssignmentContainer></PendingAssignmentContainer>
         }
     ]
   },
