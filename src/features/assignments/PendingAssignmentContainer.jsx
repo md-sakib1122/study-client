@@ -48,7 +48,7 @@ function PendingAssignmentContainer() {
     return (
         <div className=' bg-gray-100'>
             <div className=' mx-auto max-w-11/12 py-10 '>
-                <div className=' grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-3 '>
+                <div className='border-t border-l border-gray-400 grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 '>
                     {submissions.map((submission, idx) => (
                         <PendngAssignmentCard submission={submission} handleGiveMarks={handleGiveMarks} />
                     ))}

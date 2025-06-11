@@ -4,6 +4,7 @@ import "react-datepicker/dist/react-datepicker.css";
 import axios from "axios";
 import useAuth from '../../hooks/useAuth';
 import { useParams } from 'react-router';
+import { toast} from 'react-toastify'
 function UpdateAssignment() {
   const [title, setTitle] = useState('');
   const [difficulty, setDifficulty] = useState('');
@@ -25,13 +26,10 @@ const handleSubmit = async () => {
             description,
             updatedBy: currentUser.uid,
         });
-
-        console.log('Assignment Updated:', res.data);
-        alert("Assignment updated successfully!");
+        toast.success("Assignment updated successfully!");
         // Optionally, you can redirect or update UI here
     } catch (err) {
-        console.error('Error updating assignment:', err);
-        alert("Failed to update assignment.");
+        toast.error("Failed to update assignment.");
     }
 };
 

@@ -9,7 +9,7 @@ import { toast } from 'react-toastify';
 import AuthContext from './AuthContext';
 function LoginForm({ hanldeClickSm }) {
     const [form, setForm] = useState({ email: '', password: '' });
-    const { state } = useLocation();
+    const location = useLocation();
     const { login, loginWithGoogle } = useContext(AuthContext);
     const navigate = useNavigate();
     const handleChange = (e) => {
@@ -23,8 +23,12 @@ function LoginForm({ hanldeClickSm }) {
                 // Signed in 
                 const user = userCredential.user;
                 toast.success('Login Successfully');
-                navigate(state);
-                // ...
+                if (location.state) {
+                    navigate(location.state.from.pathname)
+                }
+                else {
+                    navigate('/')
+                }
             })
             .catch((error) => {
                 const errorCode = error.code;
@@ -38,12 +42,11 @@ function LoginForm({ hanldeClickSm }) {
         loginWithGoogle()
             .then((result) => {
                 toast.success('Login Success!');
-                console.log('ami state', state)
-                if (!state) {
-                    navigate('/')
+                if (location.state) {
+                    navigate(location.state.from.pathname)
                 }
                 else {
-                    navigate(state)
+                    navigate('/')
                 }
 
             })

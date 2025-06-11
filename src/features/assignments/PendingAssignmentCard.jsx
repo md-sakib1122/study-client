@@ -26,7 +26,7 @@ function PendngAssignmentCard({ submission, handleGiveMarks }) {
 
 
   return (
-    <div className=' bg-white  p-2  shadow-md rounded-xs' >
+    <div className=' bg-white border-r border-gray-400  border-b  p-2  shadow-md' >
       <div className="  overflow-hidden  relative flex items-center">
         {/* Red side bar */}
         <div className="w-1 bg-red-500 h-full absolute left-0 top-0" />

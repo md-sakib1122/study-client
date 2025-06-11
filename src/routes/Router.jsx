@@ -11,6 +11,7 @@ import UpdateAssignment from "../features/assignments/UpdateAssignments";
 import AssignmentDetails from "../features/assignments/AssignmentDetails";
 import PendingAssignmentContainer from "../features/assignments/PendingAssignmentContainer";
 import MySubmissions from "../features/submissions/MySubmissions";
+import PrivateRoute from "../privateRoute/PrivateRoute";
 const router = createBrowserRouter([
   {
     path: "/",
@@ -26,7 +27,7 @@ const router = createBrowserRouter([
         },
         {
           path: "/create-assignment",
-          element: <CreateAssignment></CreateAssignment>
+          element:<PrivateRoute><CreateAssignment></CreateAssignment></PrivateRoute> 
         },
         {
           path: "/assignments",
@@ -34,19 +35,19 @@ const router = createBrowserRouter([
         },
         {
           path: "/update-assignment/:id",
-          element: <UpdateAssignment></UpdateAssignment>
+          element:<UpdateAssignment></UpdateAssignment>
         },
         {
           path: "/assignment-details/:id",
-          element: <AssignmentDetails></AssignmentDetails>
+          element:<PrivateRoute> <AssignmentDetails></AssignmentDetails> </PrivateRoute>
         },
         {
           path:'/pending-assignments',
-          element:<PendingAssignmentContainer></PendingAssignmentContainer>
+          element:<PrivateRoute><PendingAssignmentContainer></PendingAssignmentContainer></PrivateRoute>
         },
         {
           path:'my-submission',
-          element:<MySubmissions></MySubmissions>
+          element:<PrivateRoute><MySubmissions></MySubmissions></PrivateRoute>
         }
     ]
   },

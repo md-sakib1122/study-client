@@ -3,6 +3,7 @@ import { BsClock } from 'react-icons/bs';
 import { AiFillWarning } from 'react-icons/ai';
 import { MdPlayArrow } from 'react-icons/md';
 import { Link } from 'react-router';
+import { AiFillCalculator } from "react-icons/ai";
 
 function AssignmentCard({ assignment ,handleDelete}) {
 
@@ -42,8 +43,8 @@ function AssignmentCard({ assignment ,handleDelete}) {
            {getDaysLeft(assignment.dueDate)}
           </div>
           <span className="flex items-center gap-1">
-            <BsClock className="text-gray-400" />
-            {assignment.marks} Minutes
+            <AiFillCalculator className="text-gray-400" />
+            {assignment.marks} Marks
           </span>
         </div>
 

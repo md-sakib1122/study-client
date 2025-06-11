@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect, useContext } from 'react';
-import { NavLink } from 'react-router';
+import { NavLink, useNavigate } from 'react-router';
 import AuthContext from '../../features/auth/AuthContext';
 import { toast } from 'react-toastify';
 import ProfileModal from './profileModal';
@@ -9,12 +9,12 @@ function NavBar() {
     const [menuOpen, setMenuOpen] = useState(false);
     const [searchOpen, setSearchOpen] = useState(false);
     const searchRef = useRef(null);
+    const navigate = useNavigate();
     const { currentUser, setCurrentUser, logOut } = useContext(AuthContext);
     const [hidden, setHidden] = useState(false);
     const [modalOpen, setModalOpen] = useState(false);
     const { scrollY } = useScroll()
     // Close search bar when clicking outside
-    console.log(currentUser)
     async function hanleLogout() {
         try {
             await logOut();
@@ -22,6 +22,7 @@ function NavBar() {
             setMenuOpen(false);
             toast.success("Logout successful");
             setCurrentUser(null);
+            navigate('/');
         }
         catch (error) {
             console.error("Logout failed:", error);
