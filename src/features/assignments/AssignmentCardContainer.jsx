@@ -2,14 +2,14 @@ import React, { useEffect } from 'react'
 import AssignmentCard from './AssignmentCard'
 import axios from 'axios';
 import Swal from 'sweetalert2'
+import useAuth from '../../hooks/useAuth';
 function AssignmentCardContainer() {
 
 
   const [assignments, setAssignments] = React.useState([]);
-
+  const { currentUser } = useAuth();
   //delete assignment
   const handleDelete = async (id) => {
-
     Swal.fire({
       title: "Are you sure?",
       text: "You won't be able to revert this!",
@@ -21,28 +21,34 @@ function AssignmentCardContainer() {
     }).then(async (result) => {
       if (result.isConfirmed) {
         try {
-          const response = await fetch(`http://localhost:3000/assignments/${id}`, {
-            method: 'DELETE',
+          const { data } = await axios.delete(`http://localhost:3000/assignments/${id}`, {
+            data: { userId: currentUser.uid } // Body goes here
           });
-          if (!response.ok) {
-            throw new Error('Network response was not ok');
-          }
-          const data = await response.json();
-          console.log('Assignment deleted:', data);
-          setAssignments(assignments.filter(assignment => assignment._id !== id));
 
+          if (data.success) {
+            setAssignments(prev => prev.filter(assignment => assignment._id !== id));
+            Swal.fire({
+              title: "Deleted!",
+              text: "Your assignment has been deleted.",
+              icon: "success"
+            });
+          } else {
+            Swal.fire({
+              icon: "error",
+              title: "Error",
+              text: data.message
+            });
+          }
         } catch (error) {
           console.error('Error deleting assignment:', error);
+          Swal.fire({
+            icon: "error",
+            title: "Failed",
+            text: error.response?.data?.message || "Something went wrong"
+          });
         }
-        Swal.fire({
-          title: "Deleted!",
-          text: "Your file has been deleted.",
-          icon: "success"
-        });
       }
     });
-
-
   };
 
   useEffect(() => {

@@ -52,6 +52,7 @@ function ProfileModal({ user, setModalOpen }) {
                     Create Assignments
                 </Link>
                 <Link
+                    to={'/my-submission'}
                     className='transition-all duration-300 flex-1 hover:bg-[var(--primary-color)] cursor-pointer hover:text-white bg-white text-[0.8rem] px-2 md:py-4 py-2 rounded-r-full border-t border-b border-r border-gray-200 font-medium'
                 >
                     Attempted Assignments

@@ -1,0 +1,79 @@
+import { useEffect } from "react";
+import { FaCheckCircle, FaHourglassHalf, FaTimesCircle } from "react-icons/fa";
+import axios from "axios";
+import { useState } from "react";
+const statusStyles = {
+    completed: "text-green-600",
+    pending: "text-yellow-600",
+    Rejected: "text-red-600"
+};
+
+const statusIcons = {
+    completed: <FaCheckCircle className="inline mr-1" />,
+    pending: <FaHourglassHalf className="inline mr-1" />,
+    Rejected: <FaTimesCircle className="inline mr-1" />
+};
+
+function MySubmissionCard({ submission }) {
+
+    const [assignment, setAssignment] = useState(submission);
+    useEffect(() => {
+        if (submission.status === 'completed') {
+            async function fetchMarks() {
+                try {
+                    const response = await axios.get(`http://localhost:3000/my-marks`, {
+                        params: {
+                            examineId: submission.examineId,
+                            assignmentId: submission.assignmentId
+                        }
+                    });
+                    console.log('ami --', response.data.data);
+                    setAssignment(prev => ({ ...prev, ...response.data.data }));
+                    // handle response.data as needed, e.g. set state
+                } catch (error) {
+                    // handle error as needed
+                }
+            }
+
+            fetchMarks()
+        }
+
+        const fetchAssignment = async () => {
+            try {
+                const response = await axios.get(`http://localhost:3000/assignments/${submission.assignmentId}`);
+                // 
+                console.log('ddddddd', response.data.data)
+                setAssignment(prev => ({ ...prev, ...response.data.data }));
+            } catch (error) {
+                console.error('Failed to fetch assignment:', error);
+            }
+        };
+        fetchAssignment();
+
+    }, [])
+
+
+    return (
+        <tr
+            key={assignment?._id}
+            className="border-b hover:bg-gray-50 transition-colors text-sm md:text-base"
+        >
+            <td className="p-4 font-medium text-gray-800">
+                {assignment?.title}
+            </td>
+            <td className={`p-4 font-semibold ${statusStyles[assignment?.status]}`}>
+                {statusIcons[assignment?.status]} {assignment?.status}
+            </td>
+            <td className="p-4 text-gray-700">{assignment?.marks}</td>
+            <td className="p-4 text-gray-700">
+                {assignment?.obtainMark !== null ? assignment?.obtainMark : "--"}
+            </td>
+            <td className="p-4 text-gray-600 max-w-sm">
+                {assignment?.feedback || <span className="italic text-gray-400">No feedback</span>}
+            </td>
+        </tr>
+
+    )
+}
+
+export default MySubmissionCard
