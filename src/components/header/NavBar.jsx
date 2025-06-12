@@ -283,15 +283,15 @@ function NavBar() {
                         <motion.div className="lg:hidden absolute w-full origin-top overflow-hidden bg-white shadow-lg px-4 py-2"
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1, }}
-                            transition={{ duration: 0.5, ease: 'easeInOut' }}
+                            transition={{ duration: 0.3, ease: 'easeInOut' }}
                             exit={{ opacity: 0 }}
                         >
                             <NavLink
                                 to="/"
                                 className={({ isActive }) =>
                                     isActive
-                                        ? 'bg-[var(--primary-color)] text-white px-3 py-1 '
-                                        : 'px-3 py-1'
+                                        ? 'block bg-[var(--primary-color)] text-white px-3 py-2 '
+                                        : 'block px-3 py-2'
                                 }
                                 onClick={() => setMenuOpen(false)}
                             >
@@ -301,9 +301,9 @@ function NavBar() {
                                 to="/assignments"
                                 className={({ isActive }) =>
                                     (isActive
-                                        ? 'bg-[var(--primary-color)] text-white '
+                                        ? 'block bg-[var(--primary-color)] text-white py-2'
                                         : 'text-slate-700 ') +
-                                    'block px-3 py-2 rounded'
+                                    ' px-3 py-2 rounded'
                                 }
                                 onClick={() => setMenuOpen(false)}
                             >
@@ -313,7 +313,7 @@ function NavBar() {
                                 to="/pending-assignments"
                                 className={({ isActive }) =>
                                     (isActive
-                                        ? 'bg-[var(--primary-color)] text-white '
+                                        ? ' block bg-[var(--primary-color)] text-white py-2 '
                                         : 'text-slate-700 ') +
                                     'block px-3 py-2 rounded'
                                 }
@@ -325,7 +325,7 @@ function NavBar() {
                                 to="/about"
                                 className={({ isActive }) =>
                                     (isActive
-                                        ? 'bg-[var(--primary-color)] text-white '
+                                        ? ' block bg-[var(--primary-color)] text-white py-2'
                                         : 'text-slate-700 ') +
                                     'block px-3 py-2 rounded'
                                 }

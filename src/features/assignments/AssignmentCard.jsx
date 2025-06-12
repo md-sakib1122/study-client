@@ -24,11 +24,11 @@ function AssignmentCard({ assignment ,handleDelete}) {
 
 
   return (
-    <div className="bg-white shadow-xl box-border overflow-hidden  relative flex lg:flex-row flex-col items-center">
+    <div className="bg-white border-t border-r border-b border-gray-200 shadow-xl box-border overflow-hidden gap-2  relative flex lg:flex-row  flex-col items-center">
       {/* Red side bar */}
       <div className="w-1 bg-red-500 h-full absolute left-0 top-0"></div>
-      <div className=' ml-2 h-full'>
-        <img  className='lg:w-45 lg:h-36 w-full object-cover' src={assignment.thumbnail} alt="" />
+      <div className='lg:w-fit  w-full'>
+        <img   className='ml-2 lg:h-32 lg:w-40  w-full  h-64  object-cover' src={assignment.thumbnail} alt="" />
       </div>
       {/* Card Content */}
       <div className="p-2 w-full flex flex-col justify-between space-y-1.5">

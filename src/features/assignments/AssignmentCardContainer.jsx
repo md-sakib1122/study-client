@@ -1,14 +1,23 @@
-import React, { useEffect } from 'react'
-import AssignmentCard from './AssignmentCard'
+import React, { useEffect, useState } from 'react';
+import AssignmentCard from './AssignmentCard';
 import axios from 'axios';
-import Swal from 'sweetalert2'
+import Swal from 'sweetalert2';
+import { FaSearch } from 'react-icons/fa';
 import useAuth from '../../hooks/useAuth';
+
 function AssignmentCardContainer() {
+  const [assignments, setAssignments] = useState([]);
+  const [search, setSearch] = useState('');
+  const [filters, setFilters] = useState({
+    easy: false,
+    medium: false,
+    hard: false,
+  });
 
+  console.log(search)
 
-  const [assignments, setAssignments] = React.useState([]);
   const { currentUser } = useAuth();
-  //delete assignment
+
   const handleDelete = async (id) => {
     Swal.fire({
       title: "Are you sure?",
@@ -22,56 +31,115 @@ function AssignmentCardContainer() {
       if (result.isConfirmed) {
         try {
           const { data } = await axios.delete(`http://localhost:3000/assignments/${id}`, {
-            data: { userId: currentUser.uid } // Body goes here
+            data: { userId: currentUser.uid }
           });
 
           if (data.success) {
             setAssignments(prev => prev.filter(assignment => assignment._id !== id));
-            Swal.fire({
-              title: "Deleted!",
-              text: "Your assignment has been deleted.",
-              icon: "success"
-            });
+            Swal.fire("Deleted!", "Your assignment has been deleted.", "success");
           } else {
-            Swal.fire({
-              icon: "error",
-              title: "Error",
-              text: data.message
-            });
+            Swal.fire("Error", data.message, "error");
           }
         } catch (error) {
           console.error('Error deleting assignment:', error);
-          Swal.fire({
-            icon: "error",
-            title: "Failed",
-            text: error.response?.data?.message || "Something went wrong"
-          });
+          Swal.fire("Failed", error.response?.data?.message || "Something went wrong", "error");
         }
       }
     });
   };
 
-  useEffect(() => {
-    async function fetchAssignments() {
-      try {
-        const response = await axios.get('http://localhost:3000/assignments');
-        setAssignments(response.data.data);
-      } catch (error) {
-        console.error('Failed to fetch assignments:', error);
-      }
+  const fetchAssignments = async () => {
+    try {
+      const difficultyFilters = Object.entries(filters)
+        .filter(([_, isChecked]) => isChecked)
+        .map(([key]) => key);
+
+      const { data } = await axios.get(`http://localhost:3000/assignments`, {
+        params: {
+          search,
+          difficulty: difficultyFilters.join(',')// optional: pass like "easy,medium"
+        }
+      });
+
+      setAssignments(data.data || []);
+    } catch (error) {
+      console.error('Failed to fetch assignments:', error);
     }
+  };
+
+  useEffect(() => {
     fetchAssignments();
-  }, []);
+  }, [search, filters]);
+
+  const handleFilterChange = (level) => {
+    setFilters(prev => ({ ...prev, [level]: !prev[level] }));
+    setSearch('');
+  };
+
   return (
-    <div className='max-w-11/12 mx-auto py-8' >
-      <h1 className=' text-4xl font-bold mb-7'>All created  Assignments</h1>
+    <div className='max-w-6xl mx-auto py-8 lg:px-0 px-4'>
+      <div className="grid md:grid-cols-2 gap-6 mb-8">
+        {/* Search Box */}
+        <div className="bg-white p-6 rounded-lg shadow-md w-full">
+          <h3 className="text-lg font-semibold text-gray-800 mb-4">Search Assignment</h3>
+          <div className="relative">
+            <input
+              type="text"
+              placeholder="Search your assignment..."
+              value={search}
+              onChange={(e) => {
+                setSearch(e.target.value); setFilters({
+                  easy: false,
+                  medium: false,
+                  hard: false,
+                })
+              }}
+              className="w-full py-2 px-4 pl-10 rounded-md border border-gray-300 focus:outline-none focus:ring-1 focus:ring-[var(--primary-color)]"
+            />
+            <FaSearch className="absolute top-3 left-3 text-gray-400" />
+          </div>
+        </div>
+
+        {/* Filter Box */}
+        <div className="bg-white p-6 rounded-lg shadow-md w-full">
+          <h3 className="text-lg font-semibold text-gray-800 mb-4">Filter by Difficulty</h3>
+          <div className="flex flex-wrap gap-4">
+            {['easy', 'medium', 'hard'].map((level) => (
+              <label key={level} className="flex items-center gap-2 capitalize">
+                <input
+                  type="checkbox"
+                  className={`form-checkbox h-5 w-5 ${level === 'easy'
+                      ? 'text-green-500'
+                      : level === 'medium'
+                        ? 'text-yellow-500'
+                        : 'text-red-500'
+                    } transition duration-150`}
+                  checked={filters[level]}
+                  onChange={() => handleFilterChange(level)}
+                />
+                <span className="text-gray-700">{level}</span>
+              </label>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Assignment Cards */}
       <div className=' grid md:grid-cols-2  grid-cols-1  gap-4'>
-        {assignments.map((assignment) => (
-          <AssignmentCard key={assignment._id} assignment={assignment} handleDelete={handleDelete} />
-        ))}
+        {assignments.length === 0 ? (
+          <p className="text-center text-gray-500 col-span-full">No assignments found.</p>
+        ) : (
+          assignments.map((assignment) => (
+            <AssignmentCard
+              key={assignment._id}
+              assignment={assignment}
+              handleDelete={handleDelete}
+            />
+          ))
+        )}
       </div>
     </div>
-  )
+  );
 }
 
-export default AssignmentCardContainer
+export default AssignmentCardContainer;
