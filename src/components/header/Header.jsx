@@ -19,7 +19,7 @@ function Header() {
                     </div>
                 </div>
             </div>
-            <section className=' bg-[#F7F7F7]'>
+            <section className=' dark:bg-gray-900 dark:border-b dark:border-slate-700 bg-[#F7F7F7]'>
                 <div className=' max-w-11/12 mx-auto flex md:flex-row gap-6 md:gap-0 py-6 lg:py-0 flex-col justify-between items-center  min-h-24'>
                     <div className=' flex items-center'>
                         <img src={logo} alt="logo" className=' w-28' />
@@ -28,21 +28,21 @@ function Header() {
                         <span className='  text-red-500 md:text-4xl text-3xl'>  <IoMailSharp /> </span>
                         <div>
                             <p className=' text-[0.8rem] text-slate-400'>Mail Your Problem</p>
-                            <p className=' text-sm font-semibold'>mdaskib5566@gmail.com</p>
+                            <p className=' text-sm dark:text-gray-300 font-semibold'>mdaskib5566@gmail.com</p>
                         </div>
                     </div>
                     <div className='  flex md:flex-row flex-col md:text-start text-center items-center gap-1'>
-                        <span className=' text-red-500 md:text-4xl text-3xl'> <FaPhoneSquareAlt /> </span>
+                        <span className=' text-red-500  md:text-4xl text-3xl'> <FaPhoneSquareAlt /> </span>
                         <div>
                             <p className=' text-[0.8rem] text-slate-400'>Call us for more details</p>
-                            <p className=' text-sm font-semibold'>+8801836595393</p>
+                            <p className=' text-sm dark:text-gray-300  font-semibold'>+8801836595393</p>
                         </div>
                     </div>
                    <div className='  flex md:flex-row flex-col md:text-start text-center items-center gap-1'>
                         <span className=' text-red-500 md:text-4xl text-3xl'>  <MdOutlineLocationCity /> </span>
                         <div>
                             <p className=' text-[0.8rem] text-slate-400'>Company Location</p>
-                            <p className=' text-sm font-semibold'>Magura, Khulna</p>
+                            <p className=' text-sm font-semibold dark:text-gray-300 '>Magura, Khulna</p>
                         </div>
                     </div>
                 </div>

@@ -27,16 +27,16 @@ export default function AssignmentDetails() {
 
 
     return (
-        <div className="max-w-11/12 mx-auto my-16">
+        <div className="max-w-11/12  mx-auto my-16">
             <div className="lg:flex  bg-white rounded-xs shadow-xl ">
                 <img
                     src={assignment?.thumbnail}
                     alt={assignment?.title}
                     className="w-full rounded-xs lg:[height:calc(100vh-100px)] h-[430px] object-cover"
                 />
-                <div className="p-6 space-y-4 ">
-                    <h1 className="text-3xl font-bold text-gray-800">{assignment?.title}</h1>
-                    <p className="text-gray-600 text-base line-clamp-4">{assignment?.description}</p>
+                <div className="p-6 dark:bg-gray-900 space-y-4 ">
+                    <h1 className="text-3xl dark:text-gray-300 font-bold text-gray-800">{assignment?.title}</h1>
+                    <p className="dark:text-gray-400 text-gray-600 text-base line-clamp-4">{assignment?.description}</p>
 
                     <div className="flex flex-wrap gap-6 text-gray-500 text-sm">
                         <div className="flex items-center gap-2">
@@ -55,7 +55,7 @@ export default function AssignmentDetails() {
 
                     <button
                         onClick={() => setOpen(true)}
-                        className="mt-6 bg-[#202C45] hover:bg-gray-800 text-white px-4 py-2 rounded-md font-medium transition"
+                        className="mt-6 bg-[#202C45] cursor-pointer hover:bg-gray-800 text-white px-4 py-2 rounded-md font-medium transition"
                     >
                         Take Assignment
                     </button>

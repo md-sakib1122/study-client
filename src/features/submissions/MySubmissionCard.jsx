@@ -56,20 +56,20 @@ function MySubmissionCard({ submission }) {
     return (
         <tr
             key={assignment?._id}
-            className="border-b hover:bg-gray-50 transition-colors text-sm md:text-base"
+            className="border-b dark:hover:bg-gray-800 hover:bg-gray-50 transition-colors text-sm md:text-base"
         >
-            <td className="p-4 font-medium text-gray-800">
+            <td className="p-4 font-medium dark:text-gray-400 text-gray-800">
                 {assignment?.title}
             </td>
             <td className={`p-4 font-semibold ${statusStyles[assignment?.status]}`}>
                 {statusIcons[assignment?.status]} {assignment?.status}
             </td>
-            <td className="p-4 text-gray-700">{assignment?.marks}</td>
-            <td className="p-4 text-gray-700">
+            <td className="p-4 dark:text-gray-400 text-gray-700">{assignment?.marks}</td>
+            <td className="p-4 dark:text-gray-400 text-gray-700">
                 {assignment?.obtainMark !== null ? assignment?.obtainMark : "--"}
             </td>
-            <td className="p-4 text-gray-600 max-w-sm">
-                {assignment?.feedback || <span className="italic text-gray-400">No feedback</span>}
+            <td className="p-4 dark:text-gray-400 text-gray-600 max-w-sm">
+                {assignment?.feedback || <span className="italic dark:text-gray-400 text-gray-400">No feedback</span>}
             </td>
         </tr>
 

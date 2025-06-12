@@ -1,6 +1,5 @@
 @import "tailwindcss";
-
-
+@custom-variant dark (&:where(.dark, .dark *));
 :root {
   --primary-color: #F2184F;
   --secondary-color: #50e3c2;

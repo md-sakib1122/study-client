@@ -45,16 +45,16 @@ function CreateAssignment() {
 
   return (
     <div className='min-h-calc(screen-300px)'>
-      <div className='h-[400px] relative overflow-y-visible bg-gray-200'>
-        <div className='z-10 flex lg:flex-row flex-col gap-6 items-center max-w-11/12 mx-auto'>
-          <section className='lg:text-start text-center lg:w-[40%] mt-[30px]'>
+      <div className='h-[400px] dark:bg-gray-700 relative overflow-y-visible bg-gray-200'>
+        <div className='z-10  flex lg:flex-row flex-col gap-6 items-center max-w-11/12 mx-auto'>
+          <section className='lg:text-start  text-center lg:w-[40%] mt-[30px]'>
             <h1 className='text-3xl font-bold'>Create a New Assignment</h1>
-            <p className='mt-6 text-sm text-slate-600'>
+            <p className='mt-6 text-sm text-slate-600 dark:text-slate-400'>
               Every great achievement begins with a clear plan — start strong and inspire progress!
             </p>
           </section>
 
-          <section className='absolute max-w-2xl w-full lg:right-12 bottom-0 translate-y-1/2 bg-white text-gray-600 p-4 shadow-xl'>
+          <section className='absolute dark:bg-gray-900 max-w-2xl w-full lg:right-12 bottom-0 translate-y-1/2 bg-white text-gray-600 p-4 shadow-xl'>
             {/* Title */}
             <div className='flex-1 mt-4 flex justify-between items-start gap-3'>
               <h1 className='hidden md:block text-sm text-gray-400'>Title *</h1>

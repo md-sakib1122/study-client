@@ -6,7 +6,7 @@ import NavBar from '../components/header/NavBar'
  import Footer from '../components/footer/Footer';
 function MainLayout() {
   return (
-    <div>
+    <div className='dark  dark:bg-gray-800'>
        <Header></Header>
        <NavBar></NavBar>
        <div>

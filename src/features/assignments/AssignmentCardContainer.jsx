@@ -14,8 +14,6 @@ function AssignmentCardContainer() {
     hard: false,
   });
 
-  console.log(search)
-
   const { currentUser } = useAuth();
 
   const handleDelete = async (id) => {
@@ -57,7 +55,7 @@ function AssignmentCardContainer() {
       const { data } = await axios.get(`http://localhost:3000/assignments`, {
         params: {
           search,
-          difficulty: difficultyFilters.join(',')// optional: pass like "easy,medium"
+          difficulty: difficultyFilters.join(',') // e.g. "easy,medium"
         }
       });
 
@@ -77,47 +75,50 @@ function AssignmentCardContainer() {
   };
 
   return (
-    <div className='max-w-6xl mx-auto py-8 lg:px-0 px-4'>
+  
+    <div className='max-w-6xl  mx-auto py-8 lg:px-0 px-4'>
       <div className="grid md:grid-cols-2 gap-6 mb-8">
+
         {/* Search Box */}
-        <div className="bg-white p-6 rounded-lg shadow-md w-full">
-          <h3 className="text-lg font-semibold text-gray-800 mb-4">Search Assignment</h3>
+        <div className="bg-white dark:bg-gray-900 p-6 rounded-lg shadow-md w-full">
+          <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-300 mb-4">Search Assignment</h3>
           <div className="relative">
             <input
               type="text"
               placeholder="Search your assignment..."
               value={search}
               onChange={(e) => {
-                setSearch(e.target.value); setFilters({
+                setSearch(e.target.value);
+                setFilters({
                   easy: false,
                   medium: false,
                   hard: false,
-                })
+                });
               }}
-              className="w-full py-2 px-4 pl-10 rounded-md border border-gray-300 focus:outline-none focus:ring-1 focus:ring-[var(--primary-color)]"
+              className="w-full py-2 px-4 pl-10 rounded-md border border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white bg-white dark:bg-gray-900 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-[var(--primary-color)]"
             />
-            <FaSearch className="absolute top-3 left-3 text-gray-400" />
+            <FaSearch className="absolute top-3 left-3 text-gray-400 dark:text-gray-500" />
           </div>
         </div>
 
         {/* Filter Box */}
-        <div className="bg-white p-6 rounded-lg shadow-md w-full">
-          <h3 className="text-lg font-semibold text-gray-800 mb-4">Filter by Difficulty</h3>
+        <div className="bg-white dark:bg-gray-900 p-6 rounded-lg shadow-md w-full">
+          <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-300 mb-4">Filter by Difficulty</h3>
           <div className="flex flex-wrap gap-4">
             {['easy', 'medium', 'hard'].map((level) => (
               <label key={level} className="flex items-center gap-2 capitalize">
                 <input
                   type="checkbox"
                   className={`form-checkbox h-5 w-5 ${level === 'easy'
-                      ? 'text-green-500'
-                      : level === 'medium'
-                        ? 'text-yellow-500'
-                        : 'text-red-500'
+                    ? 'text-green-500'
+                    : level === 'medium'
+                      ? 'text-yellow-500'
+                      : 'text-red-500'
                     } transition duration-150`}
                   checked={filters[level]}
                   onChange={() => handleFilterChange(level)}
                 />
-                <span className="text-gray-700">{level}</span>
+                <span className="text-gray-700 dark:text-gray-300">{level}</span>
               </label>
             ))}
           </div>
@@ -125,9 +126,11 @@ function AssignmentCardContainer() {
       </div>
 
       {/* Assignment Cards */}
-      <div className=' grid md:grid-cols-2  grid-cols-1  gap-4'>
+      <div className='grid md:grid-cols-2 grid-cols-1 gap-4'>
         {assignments.length === 0 ? (
-          <p className="text-center text-gray-500 col-span-full">No assignments found.</p>
+          <p className="text-center text-gray-500 dark:text-gray-400 col-span-full">
+            No assignments found.
+          </p>
         ) : (
           assignments.map((assignment) => (
             <AssignmentCard

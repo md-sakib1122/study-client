@@ -51,15 +51,15 @@ const MyAssignmentsPage = () => {
     }, [])
 
     return (
-        <div className="min-h-screen bg-gray-100 p-4 md:p-10">
-            <div className="max-w-6xl mx-auto bg-white shadow-lg rounded-2xl p-6">
-                <h1 className="text-2xl md:text-3xl font-bold mb-6 text-gray-800 text-center">
+        <div className="min-h-screen dark:bg-gray-800 bg-gray-100 p-4 md:p-10">
+            <div className="max-w-6xl dark:bg-gray-900 mx-auto bg-white shadow-lg rounded-2xl p-6">
+                <h1 className="text-2xl dark:text-gray-200 md:text-3xl font-bold mb-6 text-gray-800 text-center">
                     My Submitted Assignments
                 </h1>
                 <div className="overflow-x-auto">
                     <table className="min-w-full table-auto border-collapse text-left">
                         <thead>
-                            <tr className="bg-gray-100 text-gray-700 text-sm md:text-base">
+                            <tr className="bg-gray-100 dark:bg-gray-800 dark:text-gray-300 text-gray-700 text-sm md:text-base">
                                 <th className="p-4">Title</th>
                                 <th className="p-4">Status</th>
                                 <th className="p-4">Total Marks</th>

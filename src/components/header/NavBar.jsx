@@ -53,7 +53,7 @@ function NavBar() {
 
 
     return (
-        <motion.div className="bg-white shadow-2xl  top-0 z-50"
+        <motion.div className="bg-white dark:bg-gray-900 shadow-2xl  top-0 z-50"
             variants={{
                 hidden: { opacity: 0, y: -20,   zIndex: '-30', position: 'absolute' },
                 visible: { opacity: 1, y: 0, position: 'sticky', },
@@ -76,7 +76,7 @@ function NavBar() {
                             aria-label="Toggle Menu"
                         >
                             <svg
-                                className="w-7 h-7 text-slate-700"
+                                className="w-7 h-7 dark:text-gray-200 text-slate-700"
                                 fill="none"
                                 stroke="currentColor"
                                 viewBox="0 0 24 24"
@@ -96,13 +96,13 @@ function NavBar() {
                 )}
 
                 {/* Desktop Menu (Center) */}
-                <div className="hidden  lg:flex items-center gap-4 h-full text-slate-700 flex-1 ">
+                <div className="hidden  lg:flex items-center gap-4 h-full dark:text-gray-200 text-slate-700 flex-1 ">
                     <NavLink
                         to="/"
                         className={({ isActive }) =>
                             isActive
-                                ? 'bg-[var(--primary-color)] text-white px-3 py-1 '
-                                : 'px-3 py-1'
+                                ? 'bg-[var(--primary-color)] text-white  px-3 py-1 '
+                                : 'px-3  py-1'
                         }
                     >
                         Home
@@ -146,7 +146,7 @@ function NavBar() {
                             <input
                                 type="text"
                                 placeholder="Search..."
-                                className="w-full pl-10 pr-4 py-2  border border-gray-300  focus:outline-none focus:ring-2 focus:ring-red-400 transition"
+                                className="w-full pl-10 pr-4 py-2 dark:text-gray-200 darK:border-gray-400 border border-gray-300  focus:outline-none focus:ring-2 focus:ring-red-400 transition"
                             />
                             <span className="absolute left-3  top-1/2 -translate-y-1/2 text-gray-400">
                                 <svg
@@ -220,7 +220,7 @@ function NavBar() {
                 {searchOpen && (
                     <div
                         ref={searchRef}
-                        className="absolute left-0 top-0 w-full h-full flex items-center bg-white z-50 px-4"
+                        className="absolute left-0 top-0 w-full h-full flex items-center dark:bg-slate-900 dark:text-gray-200 bg-white z-50 px-4"
                     >
                         <form className="w-full ">
                             <div className="relative">
@@ -280,7 +280,7 @@ function NavBar() {
                 {
                     !searchOpen && menuOpen && (
 
-                        <motion.div className="lg:hidden absolute w-full origin-top overflow-hidden bg-white shadow-lg px-4 py-2"
+                        <motion.div className="lg:hidden dark:text-gray-200  dark:bg-gray-900 absolute w-full origin-top overflow-hidden bg-white shadow-lg px-4 py-2"
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1, }}
                             transition={{ duration: 0.3, ease: 'easeInOut' }}
@@ -290,8 +290,8 @@ function NavBar() {
                                 to="/"
                                 className={({ isActive }) =>
                                     isActive
-                                        ? 'block bg-[var(--primary-color)] text-white px-3 py-2 '
-                                        : 'block px-3 py-2'
+                                        ? 'block bg-[var(--primary-color)] dark:text-gray-200 text-white px-3 py-2 '
+                                        : 'block  px-3 py-2'
                                 }
                                 onClick={() => setMenuOpen(false)}
                             >
@@ -302,7 +302,7 @@ function NavBar() {
                                 className={({ isActive }) =>
                                     (isActive
                                         ? 'block bg-[var(--primary-color)] text-white py-2'
-                                        : 'text-slate-700 ') +
+                                        : 'text-slate-700 dark:text-gray-200 ') +
                                     ' px-3 py-2 rounded'
                                 }
                                 onClick={() => setMenuOpen(false)}
@@ -315,7 +315,7 @@ function NavBar() {
                                     (isActive
                                         ? ' block bg-[var(--primary-color)] text-white py-2 '
                                         : 'text-slate-700 ') +
-                                    'block px-3 py-2 rounded'
+                                    'block px-3 dark:text-gray-200 py-2 rounded'
                                 }
                                 onClick={() => setMenuOpen(false)}
                             >
@@ -326,8 +326,8 @@ function NavBar() {
                                 className={({ isActive }) =>
                                     (isActive
                                         ? ' block bg-[var(--primary-color)] text-white py-2'
-                                        : 'text-slate-700 ') +
-                                    'block px-3 py-2 rounded'
+                                        : 'block dark:text-gray-200') +
+                                    'block px-3 py-2 rounded dark:text-gray-200 text-slate-700 '
                                 }
                                 onClick={() => setMenuOpen(false)}
                             >

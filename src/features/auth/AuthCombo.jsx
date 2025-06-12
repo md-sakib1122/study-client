@@ -45,13 +45,10 @@ function AuthCombo() {
     }
   }
   return (
-    <div className='h-screen bg-slate-300 grid place-content-center '>
-      <div className='flex lg:w-[800px] max-w-[800px] lg:h-[450px]  min-h-[450px] bg-white rounded-2xl overflow-hidden shadow-2xl'>
+    <div className='h-screen dark:bg-gray-800 bg-slate-300 grid place-content-center '>
+      <div className='flex lg:w-[800px] dark:bg-gray-900 max-w-[800px] lg:h-[450px]  min-h-[450px] bg-white rounded-2xl overflow-hidden shadow-2xl'>
         <motion.div
-          className='hidden md:grid lg:grid place-content-center z-40 flex-1'
-          style={{
-            backgroundImage: 'linear-gradient(135deg, #3b82f6 0%, #6366f1 100%)' // blue-500 to primary (indigo-500)
-          }}
+          className='hidden dark:bg-gray-700 bg-blue-500 md:grid lg:grid place-content-center z-40 flex-1'
           variants={variants1}
           initial='initial'
           animate={controls1}
