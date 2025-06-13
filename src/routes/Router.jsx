@@ -12,6 +12,7 @@ import AssignmentDetails from "../features/assignments/AssignmentDetails";
 import PendingAssignmentContainer from "../features/assignments/PendingAssignmentContainer";
 import MySubmissions from "../features/submissions/MySubmissions";
 import PrivateRoute from "../privateRoute/PrivateRoute";
+import ErrorPage from "../layout/ErrorPage";
 const router = createBrowserRouter([
   {
     path: "/",
@@ -51,6 +52,10 @@ const router = createBrowserRouter([
         }
     ]
   },
+  {
+    path:'*',
+    element:<ErrorPage></ErrorPage>
+  }
 ]);
 
 export default router;

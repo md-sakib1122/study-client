@@ -4,7 +4,8 @@ import axios from 'axios';
 import Swal from 'sweetalert2';
 import { FaSearch } from 'react-icons/fa';
 import useAuth from '../../hooks/useAuth';
-
+import LoadingSpinner from '../../components/LoadingSpiner';
+import { IoHelpOutline } from 'react-icons/io5';
 function AssignmentCardContainer() {
   const [assignments, setAssignments] = useState([]);
   const [search, setSearch] = useState('');
@@ -13,6 +14,8 @@ function AssignmentCardContainer() {
     medium: false,
     hard: false,
   });
+
+  const [loading, setLoading] = useState(true);
 
   const { currentUser } = useAuth();
 
@@ -66,16 +69,31 @@ function AssignmentCardContainer() {
   };
 
   useEffect(() => {
-    fetchAssignments();
+    try {
+      async function fetch(params) {
+        await fetchAssignments();
+        setLoading(false)
+      }
+      fetch();
+    }
+    catch (err) {
+      setLoading(false)
+    }
+
+
   }, [search, filters]);
 
   const handleFilterChange = (level) => {
     setFilters(prev => ({ ...prev, [level]: !prev[level] }));
-    setSearch('');
   };
 
+  if (loading) {
+
+    return (<LoadingSpinner></LoadingSpinner>)
+  }
+
   return (
-  
+
     <div className='max-w-6xl  mx-auto py-8 lg:px-0 px-4'>
       <div className="grid md:grid-cols-2 gap-6 mb-8">
 
@@ -89,11 +107,6 @@ function AssignmentCardContainer() {
               value={search}
               onChange={(e) => {
                 setSearch(e.target.value);
-                setFilters({
-                  easy: false,
-                  medium: false,
-                  hard: false,
-                });
               }}
               className="w-full py-2 px-4 pl-10 rounded-md border border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white bg-white dark:bg-gray-900 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-[var(--primary-color)]"
             />

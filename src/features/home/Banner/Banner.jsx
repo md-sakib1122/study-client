@@ -48,21 +48,23 @@ function Banner() {
                 {images.map((img, index) => (
                     <SwiperSlide key={index}>
                         {({ isActive }) => (
-                            <motion.div
-                                key={`slide-${isActive ? `active-${index}` : `inactive-${index}`}`}
-                                initial={{ scale: 1.3 }}
-                                animate={{ scale: 1 }}
-                                transition={{ duration: 2, ease: "easeOut" }}
-                                style={{
-                                    backgroundImage: `url(${img})`,
-                                    backgroundSize: "cover",
-                                    backgroundPosition: "center",
-                                    width: "100%",
-                                }}
-                                className="lg:h-[calc(100vh-20px)] h-[calc(100vh/2)]"
-                            >
-                                <div className="w-full h-full bg-black/40" />
-                            </motion.div>
+                            <AnimatePresence mode="wait">
+                                <motion.div
+                                    key={`slide-${isActive ? `active-${index}` : `inactive-${index}`}`}
+                                    initial={{ scale: 1.3 }}
+                                    animate={{ scale: 1 }}
+                                    transition={{ duration: 2, ease: "easeOut" }}
+                                    style={{
+                                        backgroundImage: `url(${img})`,
+                                        backgroundSize: "cover",
+                                        backgroundPosition: "center",
+                                        width: "100%",
+                                    }}
+                                    className="lg:h-[calc(100vh-20px)] h-[calc(100vh/2)]"
+                                >
+                                    <div className="w-full h-full bg-black/40" />
+                                </motion.div>
+                            </AnimatePresence>
                         )}
                     </SwiperSlide>
                 ))}

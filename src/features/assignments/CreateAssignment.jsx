@@ -60,7 +60,7 @@ function CreateAssignment() {
               <h1 className='hidden md:block text-sm text-gray-400'>Title *</h1>
               <input
                 placeholder='Title *'
-                className='border md:w-[410px] w-full border-gray-300 outline-none rounded-xs px-2 h-10 py-1'
+                className='border md:w-[410px] w-full dark:text-gray-200 border-gray-300 outline-none rounded-xs px-2 h-10 py-1'
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
@@ -71,7 +71,7 @@ function CreateAssignment() {
             <div className='flex-1 mt-4 flex justify-between items-start gap-3'>
               <h1 className='hidden md:block text-sm text-gray-400'>Assignment Difficulty Level *</h1>
               <select
-                className='border w-full md:w-auto md:min-w-[410px] border-gray-300 outline-none rounded-xs px-2 h-10 py-1'
+                className='border w-full md:w-auto dark:bg-gray-900 dark:text-gray-200 md:min-w-[410px] border-gray-300 outline-none rounded-xs px-2 h-10 py-1'
                 value={difficulty}
                 onChange={(e) => setDifficulty(e.target.value)}
               >
@@ -90,7 +90,7 @@ function CreateAssignment() {
                   selected={dueDate}
                   onChange={(date) => setDueDate(date)}
                   popperPlacement="bottom-start"
-                  className="w-full md:w-auto md:min-w-[410px] border-gray-300 outline-none rounded-xs px-2 h-10"
+                  className="w-full dark:text-gray-200 md:w-auto md:min-w-[410px] border-gray-300 outline-none rounded-xs px-2 h-10"
                   portalId="root"
                 />
               </div>
@@ -101,7 +101,7 @@ function CreateAssignment() {
               <h1 className='hidden md:block text-sm text-gray-400'>Thumbnail Image URL*</h1>
               <input
                 placeholder='Thumbnail Image URL'
-                className='border w-full md:w-auto md:min-w-[410px] border-gray-300 outline-none rounded-xs px-2 h-10 py-1'
+                className='border dark:text-gray-200 w-full md:w-auto md:min-w-[410px] border-gray-300 outline-none rounded-xs px-2 h-10 py-1'
                 type="text"
                 value={thumbnail}
                 onChange={(e) => setThumbnailUrl(e.target.value)}
@@ -113,7 +113,7 @@ function CreateAssignment() {
               <h1 className='hidden md:block text-sm text-gray-400'>Marks*</h1>
               <input
                 placeholder='Marks'
-                className='border w-full md:w-auto md:min-w-[410px] border-gray-300 outline-none rounded-xs px-2 h-10 py-1'
+                className='border  dark:text-gray-200 w-full md:w-auto md:min-w-[410px] border-gray-300 outline-none rounded-xs px-2 h-10 py-1'
                 type="number"
                 value={marks}
                 onChange={(e) => setMarks(e.target.value)}
@@ -122,11 +122,11 @@ function CreateAssignment() {
 
             {/* Description */}
             <div className='flex-1 mt-4 flex justify-between items-start gap-3'>
-              <h1 className='hidden md:block text-sm text-gray-400'>Description *</h1>
+              <h1 className='hidden md:block text-sm  text-gray-400'>Description *</h1>
               <textarea
                 placeholder='Give your clear and concise description'
                 rows={3}
-                className='border w-full md:w-auto md:min-w-[410px] border-gray-300 outline-none rounded-xs px-2 py-1'
+                className='border dark:text-white  w-full md:w-auto md:min-w-[410px] border-gray-300 outline-none rounded-xs px-2 py-1'
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
               />

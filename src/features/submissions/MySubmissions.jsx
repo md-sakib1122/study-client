@@ -4,37 +4,10 @@ import axios from "axios";
 import useAuth from "../../hooks/useAuth";
 import { useEffect } from "react";
 import { useState } from "react";
-const assignments = [
-    {
-        id: 1,
-        title: "React Basics",
-        status: "Submitted",
-        totalMarks: 100,
-        obtainedMarks: 85,
-        feedback: "Great work! Just missed a few edge cases."
-    },
-    {
-        id: 2,
-        title: "JavaScript Arrays",
-        status: "Pending",
-        totalMarks: 100,
-        obtainedMarks: null,
-        feedback: null
-    },
-    {
-        id: 3,
-        title: "Node.js Introduction",
-        status: "Rejected",
-        totalMarks: 100,
-        obtainedMarks: 40,
-        feedback: "Code not running properly. Please review."
-    }
-];
-
-
-
-
+import LoadingSpinner from "../../components/LoadingSpiner";
 const MyAssignmentsPage = () => {
+
+    const [loading, setLoading] = useState(true);
 
     const { currentUser } = useAuth();
     const [mySubmissions, setMySubmissions] = useState();
@@ -44,11 +17,17 @@ const MyAssignmentsPage = () => {
         axios.get(`http://localhost:3000/my-submissions/${currentUser.uid}`)
             .then(response => {
                 setMySubmissions(response.data.data);
+                setLoading(false)
             })
             .catch(error => {
+                setLoading(false)
                 console.error('Error:', error);
             });
     }, [])
+
+    if (loading) {
+        return (<LoadingSpinner></LoadingSpinner>)
+    }
 
     return (
         <div className="min-h-screen dark:bg-gray-800 bg-gray-100 p-4 md:p-10">

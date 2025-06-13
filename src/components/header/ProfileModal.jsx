@@ -46,11 +46,11 @@ function ProfileModal({ user, setModalOpen }) {
                     Hey, Edit Your Account
                 </motion.button>
             </div>
-            <div className="flex text-[0.9rem] mt-6 gap-[0.1rem]">
+            <div className="flex md:text-[0.9rem]  mt-6 gap-[0.1rem]">
                 <Link
                     onClick={() => setModalOpen(false)}
                     to={'/create-assignment'}
-                    className="flex-1 px-2 md:py-4 py-2 text-[0.8rem] rounded-l-full border border-gray-200 font-medium bg-white text-gray-800
+                    className="flex-1  text-[0.7rem] justify-center items-center text-center px-2 md:py-4 py-2 md:text-[0.8rem] rounded-l-full border border-gray-200 font-medium bg-white text-gray-800
                         hover:bg-[var(--primary-color)] hover:text-white
                         dark:bg-gray-800 dark:text-gray-200 dark:border-gray-700 dark:hover:bg-[var(--primary-color)] dark:hover:text-white
                         transition-all duration-300 cursor-pointer"
@@ -60,7 +60,7 @@ function ProfileModal({ user, setModalOpen }) {
                 <Link
                     onClick={() => setModalOpen(false)}
                     to={'/my-submission'}
-                    className="flex-1 px-2 md:py-4 py-2 text-[0.8rem] rounded-r-full border-t border-b border-r border-gray-200 font-medium bg-white text-gray-800
+                    className="flex-1 text-[0.7rem] justify-center items-center text-center  px-2 md:py-4 py-2 md:text-[0.8rem] rounded-r-full border-t border-b border-r border-gray-200 font-medium bg-white text-gray-800
                         hover:bg-[var(--primary-color)] hover:text-white
                         dark:bg-gray-800 dark:text-gray-200 dark:border-gray-700 dark:hover:bg-[var(--primary-color)] dark:hover:text-white
                         transition-all duration-300 cursor-pointer"

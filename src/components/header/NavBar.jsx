@@ -146,7 +146,7 @@ function NavBar() {
                             <input
                                 type="text"
                                 placeholder="Search..."
-                                className="w-full pl-10 pr-4 py-2 dark:text-gray-200 darK:border-gray-400 border border-gray-300  focus:outline-none focus:ring-2 focus:ring-red-400 transition"
+                                className="w-full pl-10 pr-4 py-2  dark:text-gray-200 dark:border-gray-400 border border-gray-300  focus:outline-none focus:ring-2 focus:ring-red-400 transition"
                             />
                             <span className="absolute left-3  top-1/2 -translate-y-1/2 text-gray-400">
                                 <svg
