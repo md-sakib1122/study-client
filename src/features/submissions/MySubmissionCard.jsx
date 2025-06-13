@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { FaCheckCircle, FaHourglassHalf, FaTimesCircle } from "react-icons/fa";
 import axios from "axios";
 import { useState } from "react";
+import useAxious from "../../hooks/useAxious";
 const statusStyles = {
     completed: "text-green-600",
     pending: "text-yellow-600",
@@ -17,11 +18,12 @@ const statusIcons = {
 function MySubmissionCard({ submission }) {
 
     const [assignment, setAssignment] = useState(submission);
+    const axiousInstance = useAxious()
     useEffect(() => {
         if (submission.status === 'completed') {
             async function fetchMarks() {
                 try {
-                    const response = await axios.get(`http://localhost:3000/my-marks`, {
+                    const response = await axiousInstance.get(`/my-marks`, {
                         params: {
                             examineId: submission.examineId,
                             assignmentId: submission.assignmentId
@@ -40,7 +42,7 @@ function MySubmissionCard({ submission }) {
 
         const fetchAssignment = async () => {
             try {
-                const response = await axios.get(`http://localhost:3000/assignments/${submission.assignmentId}`);
+                const response = await axiousInstance.get(`/assignments/${submission.assignmentId}`);
                 // 
                 console.log('ddddddd', response.data.data)
                 setAssignment(prev => ({ ...prev, ...response.data.data }));

@@ -1,11 +1,12 @@
 import React from 'react'
 import useAuth from '../../hooks/useAuth';
 import axios from 'axios';
+import useAxious from '../../hooks/useAxious';
 function TakeAssignmentModal({ setOpen, assignment }) {
     const { currentUser,
     } = useAuth();
 
-  
+    const axiousInstance = useAxious();
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -25,7 +26,7 @@ function TakeAssignmentModal({ setOpen, assignment }) {
         //post to the server
 
         try {
-            await axios.post('http://localhost:3000/submissions', submission);
+            await axiousInstance.post('/submissions', submission);
             console.log("Submitted:", submission);
             setOpen(false);
             form.reset();

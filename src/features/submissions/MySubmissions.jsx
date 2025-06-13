@@ -5,16 +5,17 @@ import useAuth from "../../hooks/useAuth";
 import { useEffect } from "react";
 import { useState } from "react";
 import LoadingSpinner from "../../components/LoadingSpiner";
+import useAxious from "../../hooks/useAxious";
 const MyAssignmentsPage = () => {
 
     const [loading, setLoading] = useState(true);
 
     const { currentUser } = useAuth();
     const [mySubmissions, setMySubmissions] = useState();
-
+    const axiousInstance = useAxious()
 
     useEffect(() => {
-        axios.get(`http://localhost:3000/my-submissions/${currentUser.uid}`)
+        axiousInstance.get(`/my-submissions/${currentUser.uid}`)
             .then(response => {
                 setMySubmissions(response.data.data);
                 setLoading(false)

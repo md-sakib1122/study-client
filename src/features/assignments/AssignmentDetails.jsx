@@ -4,17 +4,17 @@ import { FiCalendar, FiBarChart2, FiBookmark } from 'react-icons/fi';
 import axios from 'axios';
 import { useEffect } from 'react';
 import TakeAssignmentModal from './TakeAssignmentModal';
+import useAxious from '../../hooks/useAxious';
 
 export default function AssignmentDetails() {
     const { id } = useParams();
     const [open, setOpen] = useState(false);
     const [assignment, setAssignment] = useState(null);
-
-
+    const axiousInstance = useAxious()
     useEffect(() => {
         const fetchAssignment = async () => {
             try {
-                const response = await axios.get(`http://localhost:3000/assignments/${id}`);
+                const response = await axiousInstance.get(`/assignments/${id}`);
                 setAssignment(response.data.data);
 
             } catch (error) {

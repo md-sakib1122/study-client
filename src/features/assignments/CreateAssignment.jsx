@@ -3,6 +3,7 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import axios from "axios";
 import useAuth from '../../hooks/useAuth';
+import useAxious from '../../hooks/useAxious';
 function CreateAssignment() {
   const [title, setTitle] = useState('');
   const [difficulty, setDifficulty] = useState('');
@@ -11,6 +12,7 @@ function CreateAssignment() {
   const [marks, setMarks] = useState('');
   const [description, setDescription] = useState('');
   const { currentUser } = useAuth();
+  const axiousInstance = useAxious();
   const handleSubmit = async () => {
     if (!title || !difficulty || !dueDate || !thumbnail || !marks || !description) {
       alert("Please fill in all required fields.");
@@ -18,7 +20,7 @@ function CreateAssignment() {
     }
 
     try {
-      const res = await axios.post('http://localhost:3000/assignments', {
+      const res = await axiousInstance.post('/assignments', {
         title,
         difficulty,
         dueDate,

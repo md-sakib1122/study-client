@@ -5,15 +5,16 @@ import { MdPlayArrow } from 'react-icons/md';
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 import useAuth from '../../hooks/useAuth';
+import useAxious from '../../hooks/useAxious';
 
 function PendingAssignmentCard({ submission, handleGiveMarks }) {
   const [assignment, setAssignment] = useState({});
   const { currentUser } = useAuth();
-
+  const axiousInstance = useAxious()
   useEffect(() => {
     const fetchAssignment = async () => {
       try {
-        const response = await axios.get(`http://localhost:3000/assignments/${submission.assignmentId}`);
+        const response = await axiousInstance.get(`/assignments/${submission.assignmentId}`);
         setAssignment(response.data.data);
       } catch (error) {
         console.error('Failed to fetch assignment:', error);

@@ -5,6 +5,7 @@ import GiveMarkModal from './GiveMarkModal';
 import LoadingSpinner from '../../components/LoadingSpiner';
 import useAuth from '../../hooks/useAuth';
 import {toast} from 'react-toastify'
+import useAxious from '../../hooks/useAxious';
 function PendingAssignmentContainer() {
     const [submissions, setSubmissions] = useState([]);
     const [toggleModal, setToggleModal] = useState(false);
@@ -12,14 +13,15 @@ function PendingAssignmentContainer() {
     const [marked, setMarked] = useState(false);
     const [loading, setLoading] = useState(true);
     const {currentUser} = useAuth()
+    const axiousInstance = useAxious()
     async function submitMark(payload, id) {
-        const res = await axios.patch(`http://localhost:3000/submissions/${id}`, {
+        const res = await axiousInstance.patch(`/submissions/${id}`, {
             status: 'completed'
         })
 
 
         try {
-            await axios.post(`http://localhost:3000/marks`, payload);
+            await axiousInstance.post(`/marks`, payload);
             setMarked(!marked)
             // Show success toast
              toast.success('Mark submitted successfully!');
@@ -39,11 +41,7 @@ function PendingAssignmentContainer() {
     useEffect(() => {
         const fetchAssignment = async () => {
             try {
-                const response = await axios.get('http://localhost:3000/submissions', {
-                    headers: {
-                        Authorization: `Bearer ${currentUser.accessToken}`
-                    }
-                });
+                const response = await axiousInstance.get('/submissions');
                 setSubmissions(response.data.data);
                 setLoading(false);
             } catch (error) {

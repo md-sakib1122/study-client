@@ -3,8 +3,9 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import axios from "axios";
 import useAuth from '../../hooks/useAuth';
-import { useParams } from 'react-router';
+import { useNavigate, useParams } from 'react-router';
 import { toast} from 'react-toastify'
+import useAxious from '../../hooks/useAxious';
 function UpdateAssignment() {
   const [title, setTitle] = useState('');
   const [difficulty, setDifficulty] = useState('');
@@ -14,10 +15,11 @@ function UpdateAssignment() {
   const [description, setDescription] = useState('');
   const { currentUser } = useAuth();
   const {id} = useParams();
-
+  const axiousInstance = useAxious()
+  const navigate = useNavigate()
 const handleSubmit = async () => {
     try {
-        const res = await axios.patch(`http://localhost:3000/assignments/${id}`, {
+        const res = await axiousInstance.patch(`/assignments/${id}`, {
             title,
             difficulty,
             dueDate,
@@ -27,6 +29,7 @@ const handleSubmit = async () => {
             updatedBy: currentUser.uid,
         });
         toast.success("Assignment updated successfully!");
+        navigate('/assignments')
         // Optionally, you can redirect or update UI here
     } catch (err) {
         toast.error("Failed to update assignment.");
@@ -36,7 +39,7 @@ const handleSubmit = async () => {
   useEffect(()=>{
     const fetchAssignment = async () => {
       try {
-        const response = await axios.get(`http://localhost:3000/assignments/${id}`);
+        const response = await axiousInstance.get(`/assignments/${id}`);
         const assignment = response.data.data;
         setTitle(assignment.title);
         setDifficulty(assignment.difficulty);

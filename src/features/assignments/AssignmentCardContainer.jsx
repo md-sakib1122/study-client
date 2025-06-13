@@ -5,7 +5,7 @@ import Swal from 'sweetalert2';
 import { FaSearch } from 'react-icons/fa';
 import useAuth from '../../hooks/useAuth';
 import LoadingSpinner from '../../components/LoadingSpiner';
-import { IoHelpOutline } from 'react-icons/io5';
+import useAxious from '../../hooks/useAxious';
 function AssignmentCardContainer() {
   const [assignments, setAssignments] = useState([]);
   const [search, setSearch] = useState('');
@@ -14,6 +14,8 @@ function AssignmentCardContainer() {
     medium: false,
     hard: false,
   });
+
+  const axiousInstance  = useAxious();
 
   const [loading, setLoading] = useState(true);
 
@@ -31,7 +33,7 @@ function AssignmentCardContainer() {
     }).then(async (result) => {
       if (result.isConfirmed) {
         try {
-          const { data } = await axios.delete(`http://localhost:3000/assignments/${id}`, {
+          const { data } = await axiousInstance.delete(`/assignments/${id}`, {
             data: { userId: currentUser.uid }
           });
 
@@ -55,7 +57,7 @@ function AssignmentCardContainer() {
         .filter(([_, isChecked]) => isChecked)
         .map(([key]) => key);
 
-      const { data } = await axios.get(`http://localhost:3000/assignments`, {
+      const { data } = await axiousInstance.get(`/assignments`, {
         params: {
           search,
           difficulty: difficultyFilters.join(',') // e.g. "easy,medium"
