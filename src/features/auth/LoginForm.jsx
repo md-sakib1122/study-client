@@ -59,11 +59,14 @@ function LoginForm({ hanldeClickSm }) {
             <div className='flex justify-center gap-2 mb-4'>
                 <button
                     onClick={handleGoogleSignIn}
-                    className='p-2 cursor-pointer text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 w-fit rounded-md bg-white dark:bg-gray-800 hover:bg-slate-100 dark:hover:bg-gray-700 transition'
+                    className='p-2  cursor-pointer text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 w-fit rounded-md bg-white dark:bg-gray-800 hover:bg-slate-100 dark:hover:bg-gray-700 transition'
                     aria-label="Sign in with Google"
                 >
-                    <IoLogoGoogleplus />
+                    <  IoLogoGoogleplus  />
                 </button>
+                <section className=' flex gap-2 relative'>
+                 <div className=' absolute border w-full top-1/2 border-blue-500 rotate-12'></div>
+                 <div className=' absolute border w-full top-1/2 border-blue-500 -rotate-12'></div>
                 <div className='p-2 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 w-fit rounded-md bg-white dark:bg-gray-800 hover:bg-slate-100 dark:hover:bg-gray-700 transition'>
                     <FaFacebookF />
                 </div>
@@ -73,6 +76,7 @@ function LoginForm({ hanldeClickSm }) {
                 <div className='p-2 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 w-fit rounded-md bg-white dark:bg-gray-800 hover:bg-slate-100 dark:hover:bg-gray-700 transition'>
                     <FaLinkedinIn />
                 </div>
+                </section>
             </div>
             <p className='text-center mb-4 text-gray-700 dark:text-gray-300'>Thank you for your Attension !</p>
             <form onSubmit={handleSubmit} className='flex flex-col gap-3 mb-4'>

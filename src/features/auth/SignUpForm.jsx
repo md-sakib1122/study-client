@@ -6,7 +6,6 @@ import { FaLinkedinIn } from "react-icons/fa";
 import { toast } from 'react-toastify';
 import AuthContext from './AuthContext';
 import { useNavigate } from 'react-router';
-
 function SignUpForm({ hanldeClickSm }) {
     const [form, setForm] = useState({
         name: '',
@@ -14,7 +13,7 @@ function SignUpForm({ hanldeClickSm }) {
         photo: '',
         password: ''
     });
-    const { updateProfiles, signUp } = useContext(AuthContext);
+    const { updateProfiles, signUp ,loginWithGoogle} = useContext(AuthContext);
     const navigate = useNavigate();
 
     const handleChange = (e) => {
@@ -25,6 +24,8 @@ function SignUpForm({ hanldeClickSm }) {
         const hasUpper = /[A-Z]/.test(password);
         const hasLower = /[a-z]/.test(password);
         const hasLength = password.length >= 6;
+        const hasSpecial = /[!@#$%^&*(),.?":{}|<>]/.test(password);
+        const hasNumber = /[0-9]/.test(password);
         if (!hasUpper) {
             toast.error("Password must have at least one uppercase letter.");
             return false;
@@ -37,11 +38,65 @@ function SignUpForm({ hanldeClickSm }) {
             toast.error("Password must be at least 6 characters long.");
             return false;
         }
+        if (!hasSpecial) {
+            toast.error("Password must contain at least one special character.");
+            return false;
+        }
+        if (!hasNumber) {
+            toast.error("Password must contain at least one number.");
+            return false;
+        }
         return true;
     };
 
+    function handleGoogleSignIn() {
+        loginWithGoogle()
+            .then(() => {
+                toast.success('Login Success!');
+                if (location.state) {
+                    navigate(location.state.from.pathname)
+                }
+                else {
+                    navigate('/')
+                }
+            })
+            .catch((err) => {
+                console.log(err)
+                toast.error(err.message);
+
+            })
+    }
+
     const handleSubmit = async (e) => {
         e.preventDefault();
+
+        // Name validation
+        if (!form.name.trim()) {
+            toast.error("Name is required.");
+            return;
+        }
+
+        // Email validation
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!form.email.trim()) {
+            toast.error("Email is required.");
+            return;
+        }
+        if (!emailRegex.test(form.email)) {
+            toast.error("Please enter a valid email address.");
+            return;
+        }
+
+        // Photo URL validation (optional, only if provided)
+        if (form.photo.trim()) {
+            try {
+                new URL(form.photo);
+            } catch {
+                toast.error("Please enter a valid photo URL.");
+                return;
+            }
+        }
+
         if (!validatePassword(form.password)) return;
 
         try {
@@ -62,10 +117,26 @@ function SignUpForm({ hanldeClickSm }) {
         <div className='p-7 flex flex-col justify-center h-full bg-white dark:bg-gray-900 transition-colors duration-300'>
             <h1 className='text-center mb-4 text-3xl font-bold text-gray-800 dark:text-gray-100'>Create Account</h1>
             <div className='flex justify-center gap-2 mb-4'>
-                <button className='p-2 cursor-pointer text-slate-800 dark:text-gray-200 border border-slate-300 dark:border-gray-700 w-fit rounded-md bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors'><IoLogoGoogleplus /></button>
-                <div className='p-2 text-slate-800 dark:text-gray-200 border border-slate-300 dark:border-gray-700 w-fit rounded-md bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors'><FaFacebookF /></div>
-                <div className='p-2 text-slate-800 dark:text-gray-200 border border-slate-300 dark:border-gray-700 w-fit rounded-md bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors'><FaGithub /></div>
-                <div className='p-2 text-slate-800 dark:text-gray-200 border border-slate-300 dark:border-gray-700 w-fit rounded-md bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors'><FaLinkedinIn /></div>
+                <button
+                    onClick={handleGoogleSignIn}
+                    className='p-2  cursor-pointer text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 w-fit rounded-md bg-white dark:bg-gray-800 hover:bg-slate-100 dark:hover:bg-gray-700 transition'
+                    aria-label="Sign in with Google"
+                >
+                    <  IoLogoGoogleplus />
+                </button>
+                <section className=' flex gap-2 relative'>
+                    <div className=' absolute border w-full top-1/2 border-blue-500 rotate-12'></div>
+                    <div className=' absolute border w-full top-1/2 border-blue-500 -rotate-12'></div>
+                    <div className='p-2 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 w-fit rounded-md bg-white dark:bg-gray-800 hover:bg-slate-100 dark:hover:bg-gray-700 transition'>
+                        <FaFacebookF />
+                    </div>
+                    <div className='p-2 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 w-fit rounded-md bg-white dark:bg-gray-800 hover:bg-slate-100 dark:hover:bg-gray-700 transition'>
+                        <FaGithub />
+                    </div>
+                    <div className='p-2 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 w-fit rounded-md bg-white dark:bg-gray-800 hover:bg-slate-100 dark:hover:bg-gray-700 transition'>
+                        <FaLinkedinIn />
+                    </div>
+                </section>
             </div>
             <p className='text-center mb-4 text-gray-700 dark:text-gray-300'>Thank you for your Attension !</p>
             <form className='flex flex-col gap-3 mb-4' onSubmit={handleSubmit}>

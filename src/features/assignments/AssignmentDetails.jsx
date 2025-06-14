@@ -5,25 +5,33 @@ import axios from 'axios';
 import { useEffect } from 'react';
 import TakeAssignmentModal from './TakeAssignmentModal';
 import useAxious from '../../hooks/useAxious';
+import LoadingSpinner from '../../components/LoadingSpiner';
 
 export default function AssignmentDetails() {
     const { id } = useParams();
     const [open, setOpen] = useState(false);
     const [assignment, setAssignment] = useState(null);
     const axiousInstance = useAxious()
+    const [loading, setLoading] = useState(true);
     useEffect(() => {
         const fetchAssignment = async () => {
             try {
                 const response = await axiousInstance.get(`/assignments/${id}`);
                 setAssignment(response.data.data);
+                setLoading(false);
 
             } catch (error) {
                 console.error('Failed to fetch assignment:', error);
+                setLoading(false);
             }
         };
         fetchAssignment();
     }, [])
 
+
+    if(loading){
+        return <LoadingSpinner></LoadingSpinner>
+    }
 
 
     return (

@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
-import axios from "axios";
 import useAuth from '../../hooks/useAuth';
 import useAxious from '../../hooks/useAxious';
+import { toast } from 'react-toastify';
 function CreateAssignment() {
   const [title, setTitle] = useState('');
   const [difficulty, setDifficulty] = useState('');
@@ -13,9 +13,60 @@ function CreateAssignment() {
   const [description, setDescription] = useState('');
   const { currentUser } = useAuth();
   const axiousInstance = useAxious();
+
+  // Validation helper
+  const isValidUrl = (url) => {
+    try {
+      new URL(url);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
   const handleSubmit = async () => {
-    if (!title || !difficulty || !dueDate || !thumbnail || !marks || !description) {
-      alert("Please fill in all required fields.");
+    // Title validation
+    if (!title.trim()) {
+        toast.error("Title is required.");
+      return;
+    }
+    // Difficulty validation
+    if (!difficulty) {
+        toast.error("Please select a difficulty level.");
+      return;
+    }
+    // Due date validation
+    if (!dueDate || isNaN(new Date(dueDate).getTime())) {
+        toast.error("Please select a valid due date.");
+      return;
+    }
+    const now = new Date();
+    // Remove time part for comparison (set hours to 0)
+    now.setHours(0, 0, 0, 0);
+    const selectedDate = new Date(dueDate);
+    selectedDate.setHours(0, 0, 0, 0);
+    if (selectedDate <= now) {
+        toast.error("Due date must be greater than today.");
+      return;
+    }
+    // Thumbnail URL validation
+    if (!thumbnail.trim() || !isValidUrl(thumbnail)) {
+        toast.error("Please provide a valid thumbnail image URL.");
+      return;
+    }
+    // Marks validation
+    const marksNum = parseInt(marks);
+    if (!marks || isNaN(marksNum) || marksNum <= 0) {
+       toast.error("Please enter a valid positive number for marks.");
+      return;
+    }
+    // Description validation
+    if (!description.trim()) {
+        toast.error("Description is required.");
+      return;
+    }
+    if (description.trim().length < 30) {
+        toast.error("Description must be at least 30 characters long.");
       return;
     }
 
@@ -25,14 +76,11 @@ function CreateAssignment() {
         difficulty,
         dueDate,
         thumbnail,
-        marks: parseInt(marks),
+        marks: marksNum,
         description,
         createdBy: currentUser.uid, 
       });
-
-      console.log('Assignment Created:', res.data);
-      alert("Assignment created successfully!");
-      // Optionally, reset the form:
+       toast.success("Assignment created successfully!");
       setTitle('');
       setDifficulty('');
       setDueDate(null);
@@ -41,7 +89,7 @@ function CreateAssignment() {
       setDescription('');
     } catch (err) {
       console.error('Error creating assignment:', err);
-      alert("Failed to create assignment.");
+        toast.error("Failed to create assignment.");
     }
   };
 

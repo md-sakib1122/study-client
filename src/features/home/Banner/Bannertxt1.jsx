@@ -7,24 +7,24 @@ function Bannertxt1() {
             <div className="absolute inset-0 flex flex-col  justify-center items-start px-4 py-10 sm:px-8 md:px-16 lg:px-24 xl:px-32">
                 <section className="overflow-hidden">
                     <motion.h2
-                        className="text-white text-2xl  md:text-7xl font-bold mb-2 drop-shadow-lg"
+                        className="text-white text-2xl  md:text-6xl font-bold mb-2 drop-shadow-lg"
                         initial={{ y: -80 }}
                         animate={{ y: 0 }}
                         exit={{ y: -80 }}
                         transition={{ duration: 0.7, delay: 0.2 }}
                     >
-                        Take the <span className="text-[#F2184F]">world's</span> best
+                        Learn with <span className="text-[#F2184F]">world's</span> best
                     </motion.h2>
                 </section>
                 <section className="overflow-hidden">
                     <motion.h2
-                        className="text-white text-2xl sm:text-3xl md:text-7xl font-bold mb-6 drop-shadow-lg"
+                        className="text-white text-xl sm:text-3xl md:text-6xl font-bold mb-6 drop-shadow-lg"
                         initial={{ y: -80 }}
                         animate={{ y: 0 }}
                         exit={{ y: -80 }}
                         transition={{ duration: 0.7, delay: 0.2 }}
                     >
-                        <span className="text-[#F2184F]">course</span>, online.
+                        <span className="text-[#F2184F]">online</span>, Platform.
                     </motion.h2>
                 </section>
                 <section className="overflow-hidden">
@@ -42,7 +42,7 @@ function Bannertxt1() {
                             transition={{ duration: 0.5, delay: 0.2 }}
                             className=' text-sm'
                         >
-                            Study is a platform where you can find the best courses online. We provide a wide range
+                            Study is a platform where you can find the best Assignments online. our students 
                         </motion.p>
                         <motion.p
                             initial={{ y: -80 }}
@@ -51,7 +51,7 @@ function Bannertxt1() {
                             transition={{ duration: 0.7, delay: 0.2 }}
                             className='text-sm'
                         >
-                            of courses to help you learn and grow in your field of interest.
+                           provide a wide range of Asiignments to help you learn and grow in your field of interest.
                         </motion.p>
                     </motion.div>
                 </section>

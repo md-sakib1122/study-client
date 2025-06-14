@@ -4,7 +4,7 @@ import "react-datepicker/dist/react-datepicker.css";
 import axios from "axios";
 import useAuth from '../../hooks/useAuth';
 import { useNavigate, useParams } from 'react-router';
-import { toast} from 'react-toastify'
+import { toast } from 'react-toastify'
 import useAxious from '../../hooks/useAxious';
 function UpdateAssignment() {
   const [title, setTitle] = useState('');
@@ -14,29 +14,87 @@ function UpdateAssignment() {
   const [marks, setMarks] = useState('');
   const [description, setDescription] = useState('');
   const { currentUser } = useAuth();
-  const {id} = useParams();
+  const { id } = useParams();
   const axiousInstance = useAxious()
   const navigate = useNavigate()
-const handleSubmit = async () => {
-    try {
-        const res = await axiousInstance.patch(`/assignments/${id}`, {
-            title,
-            difficulty,
-            dueDate,
-            thumbnail,
-            marks: parseInt(marks),
-            description,
-            updatedBy: currentUser.uid,
-        });
-        toast.success("Assignment updated successfully!");
-        navigate('/assignments')
-        // Optionally, you can redirect or update UI here
-    } catch (err) {
-        toast.error("Failed to update assignment.");
-    }
-};
 
-  useEffect(()=>{
+  const isValidUrl = (url) => {
+    try {
+      new URL(url);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
+  const handleSubmit = async () => {
+
+    if (!description.trim()) {
+     toast.error("Description is required.");
+      return;
+    }
+    if (description.trim().length < 30) {
+       toast.error("Description must be at least 30 characters long.");
+      return;
+    }
+    // Title validation
+    if (!title.trim()) {
+        toast.error("Title is required.");
+      return;
+    }
+    // Difficulty validation
+    if (!difficulty) {
+        toast.error("Please select a difficulty level.");
+      return;
+    }
+    // Due date validation
+    if (!dueDate || isNaN(new Date(dueDate).getTime())) {
+        toast.error("Please select a valid due date.");
+      return;
+    }
+    const now = new Date();
+    // Remove time part for comparison (set hours to 0)
+    now.setHours(0, 0, 0, 0);
+    const selectedDate = new Date(dueDate);
+    selectedDate.setHours(0, 0, 0, 0);
+    if (selectedDate <= now) {
+       toast.error("Due date must be greater than today.");
+      return;
+    }
+    // Thumbnail URL validation
+    if (!thumbnail.trim() || !isValidUrl(thumbnail)) {
+        toast.error("Please provide a valid thumbnail image URL.");
+      return;
+    }
+    // Marks validation
+    const marksNum = parseInt(marks);
+    if (!marks || isNaN(marksNum) || marksNum <= 0) {
+        toast.error("Please enter a valid positive number for marks.");
+      return;
+    }
+    // Description validation
+
+
+
+    try {
+      const res = await axiousInstance.patch(`/assignments/${id}`, {
+        title,
+        difficulty,
+        dueDate,
+        thumbnail,
+        marks: parseInt(marks),
+        description,
+        updatedBy: currentUser.uid,
+      });
+      toast.success("Assignment updated successfully!");
+      navigate('/assignments')
+      // Optionally, you can redirect or update UI here
+    } catch (err) {
+      toast.error("Failed to update assignment.");
+    }
+  };
+
+  useEffect(() => {
     const fetchAssignment = async () => {
       try {
         const response = await axiousInstance.get(`/assignments/${id}`);
@@ -52,7 +110,7 @@ const handleSubmit = async () => {
       }
     };
     fetchAssignment();
-  },[])
+  }, [])
 
   return (
     <div className='min-h-calc(screen-300px)'>

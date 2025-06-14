@@ -22,7 +22,7 @@ function Bannertxt1() {
                         exit={{ y: -80 }}
                         transition={{ duration: 0.7, delay: 0.2 }}
                     >
-                        Take the <span className="text-[#F2184F]">world's</span> best
+                        TLearn with<span className="text-[#F2184F]">world's</span> best
                     </motion.h2>
                 </section>
                 <section className="overflow-hidden">
@@ -33,7 +33,7 @@ function Bannertxt1() {
                         exit={{ y: -80 }}
                         transition={{ duration: 0.7, delay: 0.2 }}
                     >
-                        <span className="text-[#F2184F]">course</span>, online.
+                        <span className="text-[#F2184F]">online</span>,Platform.
                     </motion.h2>
                 </section>
                 <section className="overflow-hidden">
@@ -52,7 +52,7 @@ function Bannertxt1() {
                                 transition={{ duration: 0.7, delay: 0.2 }}
                                 className=' md:text-sm  text-[0.8rem]'
                             >
-                                Study is a platform where you can find the best courses online. We provide a wide range
+                                Study is a platform where you can find the best Assignments online. our students provide a wide range
                             </motion.p>
                         </section>
                         <section className="overflow-hidden">
@@ -63,7 +63,7 @@ function Bannertxt1() {
                                 transition={{ duration: 0.7, delay: 0.2 }}
                                 className=' md:text-sm  text-[0.8rem]'
                             >
-                                of courses to help you learn and grow in your field of interest.
+                                of Asiignments to help you learn and grow in your field of interest.
                             </motion.p>
                         </section>
                     </motion.div>
