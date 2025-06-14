@@ -2,7 +2,7 @@ import { FaTasks, FaUserFriends, FaCheckCircle, FaCommentDots, FaRegClock } from
 import { motion } from 'framer-motion';
 
 const container = {
-  hidden: { opacity: 0 },
+  hidden: { opacity: 1 },
   show: {
     opacity: 1,
     transition: {

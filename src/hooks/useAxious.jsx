@@ -1,7 +1,7 @@
 import React from 'react'
 import axios from 'axios';
 const axiousInstance = axios.create({
-    baseURL: 'http://localhost:3000',
+    baseURL: 'https://study-server.vercel.app',
 });
 import useAuth from './useAuth';
 
