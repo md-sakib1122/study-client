@@ -29,7 +29,7 @@ function MySubmissionCard({ submission }) {
                             assignmentId: submission.assignmentId
                         }
                     });
-                    console.log('ami --', response.data.data);
+                  
                     setAssignment(prev => ({ ...prev, ...response.data.data }));
                     // handle response.data as needed, e.g. set state
                 } catch (error) {
@@ -44,7 +44,7 @@ function MySubmissionCard({ submission }) {
             try {
                 const response = await axiousInstance.get(`/assignments/${submission.assignmentId}`);
                 // 
-                console.log('ddddddd', response.data.data)
+              
                 setAssignment(prev => ({ ...prev, ...response.data.data }));
             } catch (error) {
                 console.error('Failed to fetch assignment:', error);

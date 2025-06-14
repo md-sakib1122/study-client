@@ -47,7 +47,7 @@ function LoginForm({ hanldeClickSm }) {
                 }
             })
             .catch((err) => {
-                console.log(err)
+             
                 toast.error(err.message);
 
             })

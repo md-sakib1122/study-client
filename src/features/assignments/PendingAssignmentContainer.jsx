@@ -64,7 +64,7 @@ function PendingAssignmentContainer() {
             <div className=' mx-auto max-w-11/12 py-10 '>
                 <div className='dark:border-l dark:border-t dark:border-gray-700 border-gray-200  grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 '>
                     {submissions.map((submission, idx) => (
-                        <PendngAssignmentCard submission={submission} handleGiveMarks={handleGiveMarks} />
+                        <PendngAssignmentCard key={idx} submission={submission} handleGiveMarks={handleGiveMarks} />
                     ))}
                 </div>
                 {toggleModal && <GiveMarkModal submitMark={submitMark} assignment={selectedAssignment} setToggleModal={setToggleModal} />}

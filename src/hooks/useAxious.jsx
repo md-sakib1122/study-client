@@ -8,7 +8,7 @@ import useAuth from './useAuth';
 function useAxious() {
     const { currentUser } = useAuth();
     axiousInstance.interceptors.request.use(function (config) {
-        config.headers['Authorization'] = `Bearer ${currentUser.accessToken}`;
+        config.headers['Authorization'] = `Bearer ${currentUser?.accessToken}`;
         return config;
     }, function (error) {
 

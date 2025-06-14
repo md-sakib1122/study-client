@@ -1,7 +1,7 @@
 import React from 'react'
 import useAuth from '../../hooks/useAuth';
-import axios from 'axios';
 import useAxious from '../../hooks/useAxious';
+import {toast} from 'react-toastify'
 function TakeAssignmentModal({ setOpen, assignment }) {
     const { currentUser,
     } = useAuth();
@@ -27,11 +27,12 @@ function TakeAssignmentModal({ setOpen, assignment }) {
 
         try {
             await axiousInstance.post('/submissions', submission);
-            console.log("Submitted:", submission);
             setOpen(false);
+            toast.success('Assignment submitted successfully!')
             form.reset();
         } catch (error) {
             console.error('Submission failed:', error);
+            toast.error(error.message);
         }
     };
 

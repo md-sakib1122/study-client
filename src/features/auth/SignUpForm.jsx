@@ -61,7 +61,7 @@ function SignUpForm({ hanldeClickSm }) {
                 }
             })
             .catch((err) => {
-                console.log(err)
+               
                 toast.error(err.message);
 
             })
@@ -109,7 +109,7 @@ function SignUpForm({ hanldeClickSm }) {
         } catch (error) {
             const errorMessage = error.message;
             toast.error(errorMessage);
-            console.log(error)
+         
         }
     };
 
