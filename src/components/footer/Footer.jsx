@@ -86,11 +86,11 @@ const Footer = () => {
         </ul>
         <div className="mt-6">
         <h4 className="text-lg font-semibold mb-2">Subscribe Us</h4>
-        <div className="flex">
+        <div className="flex ">
           <input
           type="email"
           placeholder="Your Email"
-          className="w-full px-4 py-2 text-black"
+          className="w-full bg-slate-200 px-4 py-2 text-black"
           />
           <button className="bg-[#1F2C46] px-4">Subscribe</button>
         </div>
